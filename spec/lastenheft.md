@@ -1,135 +1,379 @@
-# Lastenheft — <Projektname>
+# Lastenheft — Open NET SR Linux Adapter
 
+**Version:** 0.1.0
+
+**Status:** Draft
+
+**Datum:** 2026-12-18
+
+<!--
 **Version:** 0.1.0 (`Major.Minor.Patch`). Ab `Accepted` ist der Bump der
 Fußabdruck des Change Requests; **welche Stelle** steigt, deklariert dein Repo
-in `harness/conventions.md` (Baseline-Regelwerk
-`grundlagen-source-precedence.md` §Spec-Stratifizierung).
+in `harness/conventions.md`.
+-->
 
+<!--
 **Status:** Draft | In Review | Accepted — gilt dem **Dokument**, nicht der
 einzelnen Anforderung. Vor `Accepted` frei änderbar, ohne Change Request, ohne
-Historie-Zeile; ab `Accepted` ist jede Änderung eine Vertragsänderung
-(Baseline-Regelwerk `grundlagen-source-precedence.md`
-§Spec-Stratifizierung).
-
-**Autor:** <Name>, **Datum:** YYYY-MM-DD.
-
----
+Historie-Zeile; ab `Accepted` ist jede Änderung eine Vertragsänderung.
+-->
 
 ## 1. Zweck und Geltungsbereich
 
+Open NET SR Linux Adapter ist eine unabhängig veröffentlichbare Bibliothek zur Provisionierung
+genehmigter Kommunikationsregeln auf Nokia SR Linux. Open NET bestimmt Sollzustand, Freigaben,
+Übernahme und Verifikation; der Adapter setzt ausschließlich die freigegebene Zielvorgabe um und
+implementiert den produktunabhängigen Zielvertrag des Open-Net-Frameworks (LH-FA-13 des
+Open-Net-Lastenhefts). Keine eigene Runtime, keine eigene Datenbank, keine Änderungen am Kern.
 
+Der Adapter adressiert SR Linux **als Netzwerk-Zielsystem** über dessen gNMI-Schnittstelle
+(Candidate-Konfiguration, JSON-IETF-Kodierung). Er verwaltet erlaubende Zugriffsregeln (ACL- und
+Traffic-Filter-Regeln) samt ihrer Anwendungsorte im freigegebenen Verwaltungsbereich. Routing,
+NAT, Load Balancing und allgemeine Geräteverwaltung sind nicht Gegenstand.
+
+Bezugsgrundlage: <https://github.com/ida-open/open-net> (LH-FA-06, LH-FA-07, LH-FA-08, LH-FA-09,
+LH-FA-13 des Open-Net-Lastenhefts; die Port-Verträge der BLF-Provisionierung). 
+
+**Geltungsbereich im Ziel:**
+
+- Ein SR-Linux-System (Container-Instanz) je Zielbindung; der Verwaltungsbereich (Network-Instanz
+  und Interfaces) ist Bestandteil der Bindung.
+- Ein Gerät ist kein Open-NET-Mandant; die Mandanten der Open-NET-Installation gehören zu deren
+  Datenhaltung, welchen ein Auftrag meint, trägt der Aufruf.
+- Physisches Löschen von Konfiguration außerhalb des verwalteten Regelumfangs ist nicht
+  vorgesehen.
 
 ## 2. Stakeholder
 
-
-
-| Stakeholder | Rolle | Erwartung |
-|---|---|---|
-| <Beispiel: Vertrieb> | <Auftraggeber> | <Verkürzte Time-to-Market> |
-| | | |
+| Stakeholder            | Erwartung                                             |
+| ---------------------- | ----------------------------------------------------- |
+| Maintainer             | Unabhängige Releases                                  |
+| Netzwerkbetrieb        | Kontrollierte Änderungen und Schutz des Fremdbestands |
+| Informationssicherheit | Least Privilege, Entzug, Funktionstrennung            |
+| Open-NET-Integratoren  | Stabile Ports, unabhängige Bibliothek                 |
+| Auditoren              | Nachvollziehbare Zielzustände                         |
 
 ## 3. Funktionale Anforderungen
 
-Regeln dieser Sektion: ID-Schema `<PREFIX>-FA-<NN>` — mit Bereichssegment
-`<PREFIX>-FA-<BEREICH>-<NNN>`, wenn dein Repo den Zählraum je Sub-Area führt
-(Baseline-Regelwerk `grundlagen-source-precedence.md` §Vergabe). Das Präfix ist im ganzen
-Repo dasselbe und taucht in Make-Target-Kommentaren, ADRs und Commits wieder auf
-(Baseline-Regelwerk `grundlagen-source-precedence.md` §ID-Schema als Klammer). Jede
-Anforderung trägt drei Pfade — Happy · Boundary · Negative — plus Out-of-Scope
-(Baseline-Regelwerk `modul-03-spec.md` §Ziel-Form: Akzeptanzkriterium). Eine
-Anforderung, deren Bedarf ersatzlos entfällt, wird **nicht gelöscht**, sondern
-trägt den Vermerk *zurückgezogen* im Titel; die Nummer bleibt vergeben
-(Baseline-Regelwerk `grundlagen-source-precedence.md` §Spec-Stratifizierung).
+<!--
+Regeln dieser Sektion: ID-Schema `LH-FA-<NN>`. Jede Anforderung trägt drei
+Pfade — Happy · Boundary · Negative — plus Out-of-Scope. Eine Anforderung,
+deren Bedarf ersatzlos entfällt, wird nicht gelöscht, sondern trägt den
+Vermerk *zurückgezogen* im Titel; die Nummer bleibt vergeben.
+-->
 
+### LH-FA-01 — Einbindung als Netzwerk-Ziel
 
-
-### LH-FA-01 — <Titel der Anforderung>
-
-**Beschreibung:** <Was muss das System leisten?>
+**Beschreibung:** Der Adapter implementiert den öffentlichen Zielvertrag des Open-Net-Frameworks
+ohne Änderungen am Kern; das Framework stellt das Testkit und den simulierten Netzwerk-Zieladapter
+als Nachweisgegenstand, der Adapter das produktkonforme Gegenstück.
 
 **Akzeptanzkriterien:**
 
-- **Happy Path:** Given <Vorbedingung>, when <Aktion>, then <Erwartung>.
-- **Boundary:** Given <Randfall>, when <Aktion>, then <definiertes Verhalten>.
-- **Negative:** Given <ungültige Eingabe>, when <Aktion>, then <expliziter Fehlerpfad>.
+- **Happy Path:** Gegeben: Eine kompatible Komposition. Wenn: ein Ziel registriert wird. Dann: ist
+  der Zieltyp `srlinux` verfügbar.
+- **Boundary:** Gegeben: Mehrere Zielbindungen auf verschiedene SR-Linux-Systeme. Wenn: Aufträge
+  ausgeführt werden. Dann: bleiben Sitzungen und Candidate-Konfigurationen getrennt.
+- **Negative:** Gegeben: Eine inkompatible gNMI- oder SR-Linux-Version. Wenn: die Bindung geprüft
+  wird. Dann: wird der Adapter nicht freigegeben.
 
-**Out-of-Scope:** <Was explizit nicht gefordert ist.>
+**Out-of-Scope:** Kernänderungen; geräteübergreifende Aufträge.
 
----
+### LH-FA-02 — Betreiberbindung, Gerät und Zugang
 
-### LH-FA-02 — <…>
+**Beschreibung:** Zugriffe erfolgen ausschließlich über freigegebene Gegenstellen und delegierte
+technische Rechte. Die Zielbindung nennt Geräteadresse, Verwaltungsbereich und technische
+Identität; die Authentisierung an der gNMI-Schnittstelle erfolgt mit Client-Zertifikat (mTLS) oder mit
+Zugangsdaten; sämtliche Zugangsdaten und Zertifikate kommen ausschließlich über den Secret-Port,
+nie aus Quelltext oder Repository.
 
+**Akzeptanzkriterien:**
 
+- **Happy Path:** Gegeben: Eine gültige Bindung. Wenn: ein Auftrag ausgeführt wird. Dann: wird nur
+  das gebundene System im gebundenen Verwaltungsbereich angesprochen.
+- **Boundary:** Gegeben: Ein Wechsel des Verwaltungsbereichs im Ziel. Wenn: derselbe Auftrag erneut
+  läuft. Dann: bleibt die Zuordnung über die stabile Kennung erhalten.
+- **Negative:** Gegeben: Ungültige Zugangsdaten oder abgelaufenes Client-Zertifikat. Wenn: ein
+  Schreiben verlangt wird. Dann: werden keine Änderungen durchgeführt.
 
----
+**Out-of-Scope:** Verwaltung der SR-Linux-Administratoren; Systemkonfiguration des Geräts.
+
+### LH-FA-03 — Abbildungsprüfung
+
+**Beschreibung:** Nicht unterstützte Selektoren, Aktionen und Anwendungsorte werden vor Ausführung
+abgelehnt; eine Vorgabe wird nie abgeschwächt, um ausführbar zu werden (LH-FA-07 des
+Open-Net-Lastenhefts).
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Eine unterstützte Regelvorgabe. Wenn: die Abbildungsprüfung des
+  Zielvertrags aufgerufen wird. Dann: wird sie ohne Netzwerk geprüft.
+- **Boundary:** Gegeben: Ein Grenzfall. Wenn: der Vertrag ausgeführt wird. Dann: bleiben fehlende
+  optionale Angaben unverändert.
+- **Negative:** Gegeben: Ein nicht unterstützter Selektor oder eine nicht unterstützte Aktion.
+  Wenn: die Vorgabe geprüft wird. Dann: wird sie mit Feldpfad abgewiesen.
+
+**Out-of-Scope:** beliebige gNMI-Pfade; Stateful-Firewall-Funktionen, die SR Linux nicht anbietet.
+
+### LH-FA-04 — Istzustand und Regelidentifikation
+
+**Beschreibung:** Verwaltete Regeln werden eindeutig identifiziert; Wiederverwendung von Namen
+oder Match-Ausdrücken darf keine fremden Regeln übernehmen. Stabile Kennung ist der
+Konfigurationspfad der Regel im Verwaltungsbereich.
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Eine verwaltete Regel. Wenn: der Istzustand gelesen wird. Dann: werden
+  Kennungen, Zustand und Differenzen geliefert.
+- **Boundary:** Gegeben: Eine umbenannte Regel. Wenn: der Vorab-Abgleich läuft. Dann: wird sie über
+  die stabile Kennung erkannt.
+- **Negative:** Gegeben: Mehrdeutige Treffer im Vorab-Abgleich. Wenn: geschrieben werden soll.
+  Dann: findet kein Schreiben statt.
+
+**Out-of-Scope:** automatische Übernahmeentscheidung.
+
+### LH-FA-05 — Regelanlage und -pflege
+
+**Beschreibung:** Der Adapter legt erlaubende ACL- und Traffic-Filter-Regeln gemäß Auftrag an
+und setzt die freigegebenen Match-Selektoren und Aktionen.
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Ein freigegebener Anlageauftrag. Wenn: er ausgeführt wird. Dann:
+  entsteht genau die verlangte Regel im gebundenen Verwaltungsbereich.
+- **Boundary:** Gegeben: Ein erneuter Auftrag für dieselbe Regel. Wenn: er erneut ausgeführt wird.
+  Dann: entsteht keine zweite Regel.
+- **Negative:** Gegeben: Ein fehlender Eigentumsnachweis. Wenn: eine fremde Regel betroffen wäre.
+  Dann: verhindert der Adapter die Änderung.
+
+**Out-of-Scope:** Stateful-Regeln, Anwendungsfälle jenseits erlaubender Zugriffsregeln; QoS.
+
+### LH-FA-06 — Entzug und Verbindungsverhalten
+
+**Beschreibung:** Der Adapter entfernt verwaltete Regeln gemäß Auftrag. Der Entzug wirkt auf
+nachfolgende Pakete; eine Zusage über die Beendigung bestehender Verbindungen wird nicht
+ausgesprochen, sondern das Verhalten des Ziels im Anwendungsfall ausgewiesen (LH-FA-07 des
+Open-Net-Lastenhefts).
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Eine verwaltete Regel. Wenn: ihr Entzug verlangt wird. Dann: wird sie
+  entfernt und der Zielzustand gelesen.
+- **Boundary:** Gegeben: Eine bereits entfernte Regel. Wenn: derselbe Auftrag wiederholt wird.
+  Dann: erfolgt kein unnötiger Schreibzugriff.
+- **Negative:** Gegeben: Eine fremde oder geschützte Regel. Wenn: ihr Entzug verlangt wird. Dann:
+  wird sie nicht verändert.
+
+**Out-of-Scope:** aktives Beenden bestehender Verbindungen; Flush von Zuständen außerhalb des
+verwalteten Regelumfangs.
+
+### LH-FA-07 — Anwendungsorte
+
+**Beschreibung:** Verwaltete Regeln werden an freigegebenen Anwendungsorten (Interfaces,
+Subinterfaces, Netzwerk-Instanzen) gebunden und abgeglichen; die Bindung an einen Anwendungsort
+ist Teil der Regelvorgabe und der Positivliste.
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Ein freigegebener Anwendungsort. Wenn: eine Regel gebunden wird. Dann:
+  ist die Bindung eingerichtet und lesbar.
+- **Boundary:** Gegeben: Ein nicht verwalteter Anwendungsort. Wenn: der Abgleich läuft. Dann:
+  bleibt er unverändert.
+- **Negative:** Gegeben: Ein nicht freigegebener oder fremder Anwendungsort. Wenn: eine Bindung
+  verlangt wird. Dann: wird der Auftrag abgewiesen.
+
+**Out-of-Scope:** Anlage und Konfiguration von Interfaces und Netzwerk-Instanzen selbst.
+
+### LH-FA-08 — Isolations- und Semantiknachweis
+
+**Beschreibung:** Der Adapter weist je Ziel nach: Regelkombination, Rückverkehr und Wirkung
+verwalteter Regeln; Fremde additive Regeln, die eine Isolationszusage beeinträchtigen, werden
+erkannt und gemeldet, nicht stillschweigend ignoriert. Eine Default-Deny-Zusage gilt nur für
+einen nachweislich isolierten Verwaltungsbereich.
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Ein geeigneter Verwaltungsbereich. Wenn: die Semantik nachgewiesen
+  wird. Dann: ist die verwaltete Regel eingerichtet und gelesen.
+- **Boundary:** Gegeben: Eine fremde additive Regel erlaubt weiteren Verkehr. Wenn: die eigene
+  Regel verifiziert wird. Dann: wird keine vollständige Isolation bestätigt.
+- **Negative:** Gegeben: Eine Zielkonfiguration ohne nachgewiesene Durchsetzung. Wenn: der Bereich
+  für eine Isolationszusage freigegeben werden soll. Dann: wird die Freigabe verweigert.
+
+**Out-of-Scope:** aktive Erreichbarkeitstests als Teil der Konfigurationsverifikation.
+
+### LH-FA-09 — Bestandsaufnahme und Drift
+
+**Beschreibung:** Der lesbare Regelbestand im zugesagten Umfang wird vollständig und ohne
+Schreibzugriff erfasst; Abweichungen und verwaiste Regeln werden erkannt, fremde Regeln gemeldet
+(LH-FA-08 und LH-FA-09 des Open-Net-Lastenhefts).
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Mehrere verwaltete Regeln. Wenn: der Bestand aufgezogen wird. Dann:
+  werden alle Regeln im Umfang geliefert.
+- **Boundary:** Gegeben: Ein unvollständiger Inventarlauf. Wenn: er ausgewertet wird. Dann: werden
+  fehlende Regeln nicht als entfernt gewertet.
+- **Negative:** Gegeben: Eine abgeschnittene Antwort. Wenn: sie erkannt wird. Dann: wird sie nicht
+  als vollständig ausgegeben.
+
+**Out-of-Scope:** Inventarisierung nicht lesbarer Zielbereiche; Erfassung von Konfiguration
+außerhalb des Regelumfangs.
+
+### LH-FA-10 — Sichere Auftragsausführung
+
+**Beschreibung:** Jeder Schreibschritt respektiert die Freigabe und Sperren der ApplySession. Der
+Adapter nutzt die Candidate-Konfiguration und den Commit-Mechanismus von SR Linux als
+Transaktionsklammer; der Commit gilt erst mit gelesenem Zielzustand als erfolgreich.
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Ein freigegebener Auftrag. Wenn: ein Schreibschritt ansteht. Dann: wird
+  die Sitzung vor dem Schreiben geprüft und der Commit erst bei erwarteter Wirkung ausgeführt.
+- **Boundary:** Gegeben: STOP nach Teilerfolg. Wenn: die Sitzung unterbrochen wird. Dann: werden
+  keine weiteren Änderungen ausgeführt und die Candidate-Konfiguration verworfen.
+- **Negative:** Gegeben: Ein unbekannter Ausgang (Timeout nach dem Commit). Wenn: er eintritt.
+  Dann: führt er nicht zu blindem Wiederholen.
+
+**Out-of-Scope:** eigene Auftragswarteschlange; systemübergreifende Atomarität über mehrere
+Geräte.
+
+### LH-FA-11 — Fehler und Schutzgrenzen
+
+**Beschreibung:** Fehler werden vertragsgemäß klassifiziert; geschützte und fremde Regeln bleiben
+unberührt. gNMI-Fehler und SR-Linux-Ablehnungen werden auf die Fehlercodes des Vertrags
+abgebildet, ohne Secrets oder interne Angaben weiterzugeben; Teilwirkungen werden nicht als
+vollständiger Erfolg gemeldet.
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Ein gNMI-Fehler. Wenn: eine Antwort ausgewertet wird. Dann: wird ein
+  bereinigter Vertragsfehler geliefert.
+- **Boundary:** Gegeben: Ein fehlschlagender Commit nach Teilschritten. Wenn: er gemeldet wird.
+  Dann: wird keine Wirkung des nicht übernommenen Zustands als Erfolg gemeldet.
+- **Negative:** Gegeben: Ein Timeout nach dem Schreiben. Wenn: es eintritt. Dann: wird es als
+  unbekannter Ausgang behandelt.
+
+**Out-of-Scope:** eigene Freigabe- oder Lebenszykluslogik.
+
+### LH-FA-12 — Eigentumsnachweis
+
+**Beschreibung:** Der Adapter kennzeichnet verwaltete Regeln über ein festes Kennzeichnungsfeld
+im Regelobjekt (Kandidaten: das von SR Linux vorgesehene Beschreibungs- oder Metadatenfeld; die
+Festlegung ist in der Specification zu pinnen), damit Eigentumsnachweis und freigegebener
+Änderungsumfang getrennt geprüft werden können (LH-FA-08 des Open-Net-Lastenhefts).
+
+**Akzeptanzkriterien:**
+
+- **Happy Path:** Gegeben: Eine verwaltete Regel. Wenn: sie angelegt wird. Dann: trägt sie die
+  Eigentums-Merkmale.
+- **Boundary:** Gegeben: Eine Regel ohne Merkmale mit gleichem Namen. Wenn: der Vorab-Abgleich
+  läuft. Dann: wird sie als fremd behandelt.
+- **Negative:** Gegeben: Widersprüchliche oder fremde Merkmale. Wenn: sie gelesen werden. Dann:
+  führt das Schreiben nicht zur Übernahme.
+
+**Out-of-Scope:** beliebige, vom Kunden frei konfigurierbare Zusatzfelder im Ziel.
 
 ## 4. Nichtfunktionale Anforderungen und Randbedingungen
 
+### LH-QA-01 — Sicherheit
 
+**Anforderung:** TLS mit Hostprüfung (mTLS mit Client-Zertifikat); delegierte Rechte, keine
+globalen Admin-Zugangsdaten.
 
-### LH-QA-01 — <Performance>
+**Nachweis:** Negativtests für Zertifikat, fremde Gegenstelle und geschützte Objekte.
 
-- **Anforderung:** <z.B. p95-Latenz < 200 ms bei 100 RPS.>
-- **Messmethode:** <z.B. Lasttest unter Standardlast, definiert in spec/specification.md.>
+### LH-QA-02 — Mandantentrennung
 
-### LH-QA-02 — <Sicherheit>
+**Anforderung:** Keine gemeinsam genutzten Sitzungen oder personenbezogenen Logs.
 
-- **Anforderung:** <eine prüfbare Eigenschaft, die eine Bedrohung abwehrt — nicht die
-  Bedrohung selbst, z.B. Kein Zugriff auf X ohne Y.>
-- **Messmethode:** <Gate oder Test, der die Eigenschaft prüft>
+**Nachweis:** Zwei Bindungen und Logprüfung.
 
-### LH-RB-01 — <Randbedingung>
+### LH-QA-03 — Ressourcenlimits
 
-- **Art:** <technisch | rechtlich>
-- **Vorgabe:** <z.B. Läuft auf Postgres 15. Personenbezogene Daten verlassen die EU nicht.>
-- **Nachweis:** <Wie wird die Einhaltung nachgewiesen?>
+**Anforderung:** Begrenzte Antwortgrößen, Laufzeiten, Regelbestände und Größe der
+Candidate-Konfiguration; Gerätegrenzen werden respektiert und gemeldet.
 
----
+**Nachweis:** Grenztests; konkrete Abnahmewerte vor Freigabe festlegen.
+
+### LH-QA-04 — Vertragskompatibilität
+
+**Anforderung:** Öffentliche API und Ziel-Port-Contract-Testkit von Open NET verwenden.
+
+**Nachweis:** Alle anwendbaren Vertrags- und Isolationsfälle bestehen.
+
+### LH-QA-05 — Reale Integrationstests
+
+**Anforderung:** Reproduzierbare SR-Linux-Testinstanz mit synthetischer Konfiguration; Anlage,
+Abgleich, Entzug, Drift und Wiederholung gegen die echte Instanz prüfen.
+
+**Nachweis:** E2E-Lauf gegen gepinntes SR-Linux-Container-Image.
+
+### LH-QA-06 — Dokumentation
+
+**Anforderung:** Bindung, Rechte, unterstützte Versionen, Grenzen, Semantiknachweis und
+Wiederanlauf dokumentieren.
+
+**Nachweis:** Integration anhand Anleitung nachvollziehen.
+
+### LH-QA-07 — Redaction und Bedrohungsregister
+
+**Anforderung:** Kein Secret, Zertifikat oder interne Fehlermeldung des Ziels in Logs, Audit oder
+Berichten; Eintrag im Bedrohungsregister der Netzwerk-Zielsysteme mit den Risiken von
+Gerätezugangsdaten, Candidate-Konflikten, Fremdbestand und Drift durch externe Schreiber.
+
+**Nachweis:** Log- und Auditprüfung; Register-Sicht.
+
+### LH-RB-01 — Library-First
+
+**Anforderung:** Keine eigene Runtime, Datenbank oder Kernänderung.
+
+**Nachweis:** Abhängigkeitsprüfung.
+
+### LH-RB-02 — Lizenz
+
+**Anforderung:** MIT für eigenständigen Adapter vorgesehen; SR-Linux-Testimage separat betreiben.
+
+**Nachweis:** Lizenzprüfung aller Abhängigkeiten und Testimages.
+
+### LH-RB-03 — Schnittstelle
+
+**Anforderung:** SR-Linux-gNMI-Schnittstelle (JSON-IETF, Candidate-Konfiguration, Commit) als
+Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository.
+
+**Nachweis:** API-Vertrag und unterstützte SR-Linux-Version vor Freigabe bestätigen.
+
+### LH-RB-04 — Rechte im Ziel
+
+**Anforderung:** Die technische Identität erhält nur minimal privilegierte Rechte für den
+Verwaltungsbereich; die Positivliste für Regeln, Anwendungsorte und Aktionen ist Bestandteil der
+Zielbindung; überlappende unkoordinierte Schreibbereiche werden nicht freigegeben.
+
+**Nachweis:** Prüfung der erteilten Rechte gegen die Positivliste; Negativtest mit überhöhten
+Rechten und überlappenden Bindungen.
 
 ## 5. Globale Out-of-Scope-Punkte
 
-
-
-- <Beispiel: Multi-Mandanten-Fähigkeit ist nicht Teil der ersten Version.>
-- <Beispiel: Keine Echtzeit-Streaming-API.>
+Routing, NAT, Load Balancing, TLS-Terminierung, Gateway-Konfiguration (Open-Net-Grenzen),
+Stateful-Firewall-Funktionen, Systemkonfiguration und Wartung des Geräts, Anlage und Konfiguration
+von Interfaces und Netzwerk-Instanzen selbst, aktive Erreichbarkeitstests, Benutzeroberflächen,
+physisches Löschen außerhalb des Regelumfangs, Quelladapter.
 
 ## 6. Glossar
 
-
-
-| Begriff | Bedeutung im Lastenheft |
-|---|---|
-| <Begriff 1> | <Definition> |
+- **SR Linux:** Nokia-Betriebssystem für Container-Netzwerke mit gNMI-Schnittstelle.
+- **gNMI:** gRPC Network Management Interface; Set/Get auf Konfigurationspfaden.
+- **Candidate-Konfiguration:** nicht übernommener Konfigurationszustand; Wirksamkeit erst mit
+  Commit.
+- **ACL / Traffic-Filter:** Regelwerk für erlaubende Zugriffsregeln in SR Linux.
+- **Netzwerk-Instanz:** logischer Netzwerkkontext in SR Linux.
+- **Verwaltungsbereich:** freigegebener Umfang der Zielbindung (Gerät, Instanz, Interfaces).
+- **Positivliste:** Ausschließlich durch die Abbildung verwaltete Regeln und Anwendungsorte.
 
 ## 7. Historie
 
-Regeln dieser Sektion: Ab Status `Accepted` ist **jede** Änderung an diesem
-Dokument eine Vertragsänderung — auch das **Hinzufügen** einer neuen
-Anforderung. Sie entsteht **nur** aus einem Change Request, nie aus einem
-ADR oder Slice. Fußabdruck pro angenommenem CR: Version-Bump oben plus eine
-Zeile hier, mit dem CR unter „Verweis" (Baseline-Regelwerk
-`grundlagen-source-precedence.md` §Spec-Stratifizierung).
-
-**Einzige Ausnahme: die Tatsachenberichtigung** — eine Stelle, die etwas anderes
-behauptete, als vereinbart war. Sie braucht keinen Change Request, wenn sie hier
-**als solche ausgewiesen** ist und keine Aussage einer Anforderung berührt;
-„Verweis" trägt dann `—`. Wer eine Sinn-Änderung so etikettiert, hat die
-Trennung von Entscheidung und Umsetzung verloren.
-
-Sind Auftraggeber und Entwickler **dieselbe Person**, fehlt nur die
-Ticket-Form, nicht der Vorgang. Dann trägt der **Commit** die Trennung: Die
-Änderung an dieser Datei liegt in einem eigenen Commit, **vor** dem Slice, der
-sie umsetzt — und „Verweis" nennt diesen Vorgang statt eines Tickets.
-
-**Auch hier gilt die Decken-Regel:** keine ADR, kein Slice, kein Carveout,
-keine Welle, kein Verweis auf `specification.md` oder `architecture.md` — in
-keiner Spalte. Kein Spec-Stratum nimmt seine Historie davon aus. Die Spalte
-„Verweis" trägt den **externen** CR; der steht außerhalb des Repos und damit
-außerhalb der Referenz-Richtung. Wer im Repo bemerkt hat, dass eine Änderung
-nötig wird, hält das auf seiner Seite fest — etwa in der Closure-Notiz des
-Slice (Baseline-Regelwerk `modul-03-spec.md`
-§Ziel-Form: Akzeptanzkriterium).
-
-| Version | Datum | Änderung | Verweis |
-|---|---|---|---|
-| 0.1.0 | YYYY-MM-DD | Initiale Fassung | — |
+<!--
+Ab Status `Accepted` ist jede Änderung an diesem Dokument eine Vertragsänderung;
+sie entsteht nur aus einem Change Request. Fußabdruck pro angenommenem CR:
+Version-Bump oben plus eine Zeile hier, mit dem CR unter „Verweis".
+-->
