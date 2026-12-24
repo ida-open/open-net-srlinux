@@ -1,0 +1,6 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+   Meldungen [(26, 'Session has been idle, will logout in 30 seconds '), (62, ' [SITZUNG ENDE]'), (64, ' [SITZUNG ENDE]'), (66, ' [SITZUNG ENDE]')] [(353, ' [SITZUNG ENDE]')]
+  Terminal, Verbindung steht, 60 s (cfg ok, Sitzung 1394): FREI nach 353s | gNMI-Entzug ok | Sitzung danach []  [SITZUNG ENDE] | Rest ['netk'] 51 im Geraet False | K diff 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' | K discard 'All changes have been discarded. Leaving candidate mode. ' -> []
+   Meldungen [] []
+  Terminal, Netz weg, 60 s (cfg ok, Sitzung 1577): FREI nach 356s | gNMI-Entzug ok | Sitzung danach []  | Rest ['netk'] 51 im Geraet False | K diff 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' | K discard 'All changes have been discarded. Leaving candidate mode. ' -> []

@@ -1,0 +1,10 @@
+  Grundstand At line 11: Error: Cannot commit transaction (there is an exclusive configuration session in progress: session id 148 username 'k' candidate name 'private-k')
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen', 74: 'description v'}
+  haengende Sitzung seit ['4 minutes ago'] | V kill-session FEHLER operation-failed:  Error [Internal]: Generic Error - session not found   session 148 { type private name private | Admin clear: /system/configuration/session[id=148]: Cleared session '148'  |  | frei 0.0s
+### 3 bis 5: policy
+  verwerfen: Sitzung 526, Entzug ok | At line 4: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=50]: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry 50 description neu' Error: Discard failed [SITZUNG ENDE] | frei nach 0.0s | Geraet unveraendert
+      V: ["At line 1: Error: Cannot start a private configuration session for candidate name 'private-k' by user 'v' (the candidate", "At line 1: Error: Cannot start a configuration session for candidate name 'private-k' by user 'v' (cannot use private ca", 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. '] root: '' -> unveraendert
+      K danach ohne Recht: '', commit 'All changes have been committed. Leaving candidate mode. ' -> {10: 'hidden', 20: 'visible', 50: 'neu', 51: 'neu'} <<< K UEBERNIMMT REST | mit Recht: ''
+  quit: Sitzung 547, Entzug ok | [SITZUNG ENDE] | frei nach 0.0s | Geraet unveraendert
+      V: ["At line 1: Error: Cannot start a private configuration session for candidate name 'private-k' by user 'v' (the candidate", "At line 1: Error: Cannot start a configuration session for candidate name 'private-k' by user 'v' (cannot use private ca", 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. '] root: '' -> unveraendert
+      K danach ohne Recht: '', commit 'All changes have been committed. Leaving candidate mode. ' -> {10: 'hidden', 20: 'visible', 50: 'neu', 51: 'neu'} <<< K UEBERNIMMT REST | mit Recht: ''

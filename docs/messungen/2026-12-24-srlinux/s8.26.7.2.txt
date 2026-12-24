@@ -1,0 +1,11 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 8 verborgener Eintrag, ganzer Filter
+  verborgen=rolle discard: lock ('ok', 'ok') | Filter loeschen ok | validate ok | discard ok ('ok', 'ok') | vorher [10, 20, 50] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=rolle unlock: lock ('ok', 'ok') | Filter loeschen ok | validate ok | unlock ('ok', 'ok')  | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=rolle trennen: lock ('ok', 'ok') | Filter loeschen ok | validate ok | trennen   | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=rolle close-session: lock ('ok', 'ok') | Filter loeschen ok | validate ok | close-session   | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=nichts discard: lock ('ok', 'ok') | Filter loeschen ok | validate ok | discard ok ('ok', 'ok') | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=nichts unlock: lock ('ok', 'ok') | Filter loeschen ok | validate ok | unlock ('ok', 'ok')  | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=nichts trennen: lock ('ok', 'ok') | Filter loeschen ok | validate ok | trennen   | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]
+  verborgen=nichts close-session: lock ('ok', 'ok') | Filter loeschen ok | validate ok | close-session   | vorher [10, 20, 50, 90] | V ('ok', 'ok') | danach [10, 20, 50, 90]

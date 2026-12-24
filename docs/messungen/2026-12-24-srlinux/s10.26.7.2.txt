@@ -1,0 +1,20 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 8 Sichtbarkeit und Varianten
+  Rolle kr: set / system configuration role kr rule / action write set / system configuration role kr rule "acl acl-filter * type * entry 10" action deny 
+  Konto k: set / system aaa authentication user k role [ kr ] 
+  deny 10: ok | K sieht ueber NETCONF ['10', '20', '50']
+    merge/delete: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    merge/remove: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    merge/replace: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    none/delete: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    none/remove: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    none/replace: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+  dazu deny Feld in 20: ok | K sieht ueber NETCONF ['10', '20', '50']
+    merge/delete: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    merge/remove: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    merge/replace: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    none/delete: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    none/remove: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+    none/replace: lock ('ok', 'ok') edit ok | discard ok | unlock ('ok', 'ok') | V commit ok | [10, 20, 50]
+  weg ok

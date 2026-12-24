@@ -1,0 +1,18 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 7 Sperren
+  K lock candidate ok | running ok
+  K liest gNMI: [10, 20, 50] | ux [True]
+  V NETCONF edit: FEHLER operation-failed:  Error [Aborted]: Candidate &apos;default&apos; is locked by another session (session id 6318 username &apos;k&apos;) 
+  V NETCONF commit: FEHLER operation-failed:  Error [Aborted]: Running configuration is locked by another session (session id 6318 username &apos;k&apos;)  | lock FEHLER lock-denied:  Error [AlreadyExists]: Running configuration is locked by another session (session id 6318 username &apos;k&apos;) - for nokia region 
+  V NETCONF Bindung: FEHLER operation-failed:  Error [Aborted]: Candidate &apos;default&apos; is locked by another session (session id 6318 username &apos;k&apos;)  | commit FEHLER operation-failed:  Error [Aborted]: Running configuration is locked by another session (session id 6318 username &apos;k&apos;) 
+  V gNMI Set: FEHLER ABORTED: Running configuration is locked by another session (session id 6318 username 'k')
+  V gNMI Bindung: FEHLER ABORTED: Running configuration is locked by another session (session id 6318 username 'k')
+  CLI (admin) Eintrag: At line 2: Error: Candidate 'default' is locked by another session (session id 6318 username 'k')
+  CLI (admin) Bindung: At line 2: Error: Candidate 'default' is locked by another session (session id 6318 username 'k')
+  CLI private: At line 3: Error: Running configuration is locked by another session (session id 6318 username 'k') 
+  CLI exclusive: At line 1: Error: Cannot start an exclusive configuration session for candidate name 'default' (there are other configuration sessions in progress: [session id 6318 username 'k' candidate name 'defaul
+  unveraendert waehrend Sperre: True | K liest [10, 20, 50]
+  K edit 51: ok | commit ok | danach {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen', 51: 'description "k neu"'} | 
+  K unlock ok ok
+  V NETCONF commit nach Freigabe: ok | danach [10, 20, 50, 51] | 

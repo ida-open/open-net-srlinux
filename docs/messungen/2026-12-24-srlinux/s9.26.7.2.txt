@@ -1,0 +1,10 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 7 Gegenprobe ohne Sperre
+  V gNMI Bindung: ok | set / acl interface ethernet-1/2.0 interface-ref interface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv4 
+  weg ok
+  K sperrt ok ok ok
+  V kill-session ok
+  K commit danach: SITZUNG WEG [Errno 32] Broken pipe | [10, 20, 50] | V commit ok [10, 20, 50]
+Exception ignored while finalizing file <_io.BufferedWriter name=9>:
+BrokenPipeError: [Errno 32] Broken pipe

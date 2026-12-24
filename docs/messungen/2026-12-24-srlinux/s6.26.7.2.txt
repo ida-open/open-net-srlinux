@@ -1,0 +1,26 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 6 gNMI Set
+  gueltig + ungueltig: FEHLER NOT_FOUND: Schema '/acl/acl-filter/entry' has no local leaf with the name 'gibtsnicht'. Options are [sequence-id, description]: Parse error on line 1: {"description": 5, "gibtsnicht": 1}
+Input(context):
+'{"description": 5,  | danach [10, 20, 50]
+  Entzug 50 + ungueltiges Loeschen/Wert: FEHLER INVALID_ARGUMENT: Schema leaf '/acl/acl-filter/entry/match/ipv4/protocol' could not parse json element value 'unsinn': Invalid value "unsinn": Does not match any of the union types:
+    Must be an integer in range 0..255
+   | danach [10, 20, 50]
+  Entzug 50 + unerlaubt (/system/name): FEHLER PERMISSION_DENIED: Error in /system/name/host-name:
+    No authorization to execute command: 'set / system name host-name x' | danach [10, 20, 50]
+  V offen im Entwurf: ok
+  K Set loescht 50: ok | danach {10: 'action accept; description hidden', 20: 'action drop; description visible'}
+  Entwurf von V enthaelt: ['10', '20', '50', '70'] | V commit: ok | danach [10, 20, 70]
+  V offene Loeschung von 20: ok | K Set 63: ok | danach [10, 20, 63, 70] | V verwirft ok [10, 20, 63, 70]
+  -- Verbindung waehrend Set trennen
+   2ms fertig=False im Geraet=0 nach V-commit=0 
+   10ms fertig=False im Geraet=0 nach V-commit=0 
+   20ms fertig=False im Geraet=0 nach V-commit=0 
+   40ms fertig=False im Geraet=60 nach V-commit=60 
+   60ms fertig=False im Geraet=0 nach V-commit=0 
+   90ms fertig=True im Geraet=60 nach V-commit=60 
+   130ms fertig=False im Geraet=0 nach V-commit=0 
+   180ms fertig=False im Geraet=0 nach V-commit=0 
+   250ms fertig=False im Geraet=60 nach V-commit=60 
+   400ms fertig=True im Geraet=60 nach V-commit=60 

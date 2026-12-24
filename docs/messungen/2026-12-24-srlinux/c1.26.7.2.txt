@@ -1,0 +1,53 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  JSON-RPC ok
+  Gegenprobe JSON-RPC ohne Entwurf: HTTP <urlopen error timed out> Nothing to commit. Leaving candidate mode.
+### K: enter candidate private exclusive
+  K sieht ['', '', '', '']
+  Sitzungen  session 57 { type private name private-k exclusive true username k started "2026-12-24T11:24:31.706Z (8 seconds ago)" } 
+  K gNMI [10, 20, 50] Pathz.Get GetResponse ux [True]
+  V gNMI Eintrag: FEHLER ABORTED: Cannot start an exclusive configuration session (there is another exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k')
+  V gNMI Bindung: FEHLER ABORTED: Cannot start an exclusive configuration session (there is another exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k')
+  V JSON-RPC: HTTP <urlopen error timed out>
+  V NETCONF lock/edit/commit: ok | ok | FEHLER operation-failed:  Error [Aborted]: Cannot commit transaction (there is an exclusive configuration session in progress: ses
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "c1.py", line 14, in <module>
+    print(f'  V CLI {m or "shared"}:', once('v', f'enter candidate {m}'.strip(), f'set / {T1} 74 description v', 'commit now', 'discard now'), flush=True)
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  V CLI shared: ['', '', "At line 3: Error: Cannot commit transaction (there is an exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k') [SITZUNG ENDE", 'SITZUNG WEG']
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "c1.py", line 14, in <module>
+    print(f'  V CLI {m or "shared"}:', once('v', f'enter candidate {m}'.strip(), f'set / {T1} 74 description v', 'commit now', 'discard now'), flush=True)
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  V CLI private: ['', '', "At line 3: Error: Cannot commit transaction (there is an exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k') [SITZUNG ENDE", 'SITZUNG WEG']
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "c1.py", line 14, in <module>
+    print(f'  V CLI {m or "shared"}:', once('v', f'enter candidate {m}'.strip(), f'set / {T1} 74 description v', 'commit now', 'discard now'), flush=True)
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  V CLI exclusive: ["At line 1: Error: Cannot start an exclusive configuration session (there is another exclusive configuration session in progress: session id 57 username 'k' candidate name", 'SITZUNG WEG', 'SITZUNG WEG', 'SITZUNG WEG']
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "c1.py", line 14, in <module>
+    print(f'  V CLI {m or "shared"}:', once('v', f'enter candidate {m}'.strip(), f'set / {T1} 74 description v', 'commit now', 'discard now'), flush=True)
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  V CLI name kp2: ['', '', "At line 3: Error: Cannot commit transaction (there is an exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k') [SITZUNG ENDE", 'SITZUNG WEG']
+Exception ignored while finalizing file <_io.BufferedWriter name=14>:
+Traceback (most recent call last):
+  File "c1.py", line 14, in <module>
+    print(f'  V CLI {m or "shared"}:', once('v', f'enter candidate {m}'.strip(), f'set / {T1} 74 description v', 'commit now', 'discard now'), flush=True)
+                                       ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+  V CLI private name kp3: ['', '', "At line 3: Error: Cannot commit transaction (there is an exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k') [SITZUNG ENDE", 'SITZUNG WEG']
+  admin CLI Bindung: At line 4: Error: Cannot commit transaction (there is an exclusive configuration session in progress: session id 57 username 'k' candidate name 'private-k')
+  unveraendert: True 
+  K commit:  | danach [10, 20, 50, 51] | Sitzungen 
+### K: enter candidate exclusive private name kp
+  K sieht ['', '', '', '']
+  Sitzungen  session 80 { type private name kp exclusive true username k started "2026-12-24T11:25:48.894Z (8 seconds ago)" } 

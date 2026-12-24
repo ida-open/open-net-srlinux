@@ -1,0 +1,9 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 14 Rechteaenderung waehrend der Sperre, Teil konfig
+  Rolle vorab ok
+  Sperren ok ok ok
+  V Rolle ueber NETCONF/gNMI/CLI: FEHLER ABORTED: Running configuration is locked by another session (session id 49 username 'k') | At line 2: Error: Candidate 'default' is locked by another session (session id 49 username 'k')
+  V use-exclusively gNMI/CLI: FEHLER ABORTED: Running configuration is locked by another session (session id 49 username 'k') | At line 2: Error: Candidate 'default' is locked by another session (session id 49 username 'k')
+  K discard ok
+  Ende

@@ -1,0 +1,5 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  V verwirft: edit ok, erstes discard FEHLER access-denied:  Error [PermissionDenied]: P, zweites ok | V commit ok | spaeter wirksam: False
+  Recht zurueck, K verwirft in derselben Sitzung: edit ok, erstes discard FEHLER access-denied:  Error [PermissionDenied]: P, zweites ok | V commit ok | spaeter wirksam: False
+  Recht zurueck, K verwirft in neuer Sitzung: edit ok, erstes discard FEHLER access-denied:  Error [PermissionDenied]: P, zweites ok | V commit ok | spaeter wirksam: False

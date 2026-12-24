@@ -1,0 +1,7 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen', 51: 'description neu'}
+  JSON-RPC an ok
+  ohne Entwurf: AuthenticationFailed (status: 5) [10, 20, 50, 51]
+  mit Entwurf von K: AuthenticationFailed (status: 5) [10, 20, 50, 51]
+### 6 CLI-Rechte: Rolle verbietet 10
+  ohne Policy, ux true: K sieht [], setzt {20: 'ok', 10: "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry 10 description"}

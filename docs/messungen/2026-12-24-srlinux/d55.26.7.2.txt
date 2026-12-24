@@ -1,0 +1,7 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 5 Prozess angehalten, SSH-Wert 10
+  Wert ok
+  STOP (Sitzung 1741): FREI nach 39s | Geraet {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'} ['netk']
+    nach CONT mit wartendem commit: 'Connection to 172.17.0.5 closed by remote host. [SITZUNG ENDE]' Prozess beendet 255 -> {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'} Sitzung None
+  naechster Lauf: All changes have been discarded. Starting new transaction.  []

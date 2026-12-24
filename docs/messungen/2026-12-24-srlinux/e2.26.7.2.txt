@@ -1,0 +1,10 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 2 ohne Terminal, Ausgabe anstossen
+  SSH-Befehl sr_cli -> b"Parsing error: Unknown token 'sr_cli'. Options are ['!', '#', '..', '/', 'acl', 'back', 'bash', 'bfd', 'cls', 'date', 'diff', 'ech" Ende 1
+  SSH-Befehl sr_cli -d -> b"Parsing error: Unknown token 'sr_cli'. Options are ['!', '#', '..', '/', 'acl', 'back', 'bash', 'bfd', 'cls', 'date', 'diff', 'ech" Ende 1
+  tree flat from running /: bei offener Eingabe 164504, danach noch 1822 Byte b'acl\nacl egress-mac-filtering\nacl acl-filter\nacl acl-filter d'
+  tree detail: bei offener Eingabe 131330, danach noch 1925 Byte b'<root>!+\n+-- acl+    acl_mgr\n|  +-- egress-mac-filtering?   '
+  info detail from running /: bei offener Eingabe 147760, danach noch 7909 Byte b'    acl {\n        egress-mac-filtering false\n        acl-fil'
+  info from state /: bei offener Eingabe 156204, danach noch 6946 Byte b'    acl {\n        egress-mac-filtering false\n        acl-fil'
+  info from state / interface *: bei offener Eingabe 41054, danach noch 6520 Byte b'    interface ethernet-1/1 {\n        admin-state enable\n    '

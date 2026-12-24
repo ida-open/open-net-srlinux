@@ -1,0 +1,9 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### Wechsel 0 -> 10 waehrend laufend Verbindungen entstehen
+  Runde 0: commit ok 2.00 bis 3.23s, gNMI zeigt 10 ab 2.89s (139 Lesungen); Verbindungen 18, abgewiesen []; mit altem Wert 9, mit neuem 9
+    nach gNMI=10 begonnen, aber alter Wert: [] | letzter alter Verbindungsaufbau relativ zu gNMI -0.26 | erster neuer 0.8
+  Runde 1: commit ok 2.00 bis 3.00s, gNMI zeigt 10 ab 2.87s (159 Lesungen); Verbindungen 18, abgewiesen []; mit altem Wert 9, mit neuem 9
+    nach gNMI=10 begonnen, aber alter Wert: [] | letzter alter Verbindungsaufbau relativ zu gNMI -0.3 | erster neuer 0.74
+  Runde 2: commit ok 2.00 bis 3.21s, gNMI zeigt 10 ab 2.95s (159 Lesungen); Verbindungen 18, abgewiesen []; mit altem Wert 9, mit neuem 9
+    nach gNMI=10 begonnen, aber alter Wert: [] | letzter alter Verbindungsaufbau relativ zu gNMI 0.01 | erster neuer 0.66

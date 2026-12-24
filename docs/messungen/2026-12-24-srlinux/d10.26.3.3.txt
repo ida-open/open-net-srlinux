@@ -1,0 +1,23 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 3 mit Terminal, Rueckfrage mit y beantwortet
+  Gegenprobe mit Recht ['netk'] ok
+    offen, Sitzung 5893 y [
+    diff flat: 'insert / acl acl-filter t1 type ipv4 entry 51 description rest [' Sitzung 5893
+    discard stay: 'All changes have been discarded. Starting new transaction. [' Sitzung 5893
+    diff flat: '[' Sitzung 5893
+    set / acl acl-filter t1 type ipv4 entry 52 description auftrag: '[' Sitzung 5893
+    diff flat: 'insert / acl acl-filter t1 type ipv4 entry 52 description auftrag [' Sitzung 5893
+    commit now: 'All changes have been committed. Leaving candidate mode. [' Sitzung None
+    -> {10: 'hidden', 20: 'visible', 50: 'eigen', 52: 'auftrag', 53: 'eigen53'} []
+  51 verborgen ['netk'] ok
+    offen, Sitzung 5910 y [
+    diff flat: '[' Sitzung 5910
+    discard stay: "Error: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51' [" Sitzung 5910
+    diff flat: '[' Sitzung 5910
+    set / acl acl-filter t1 type ipv4 entry 52 description auftrag: '[' Sitzung 5910
+    diff flat: 'insert / acl acl-filter t1 type ipv4 entry 52 description auftrag [' Sitzung 5910
+    commit now: 'All changes have been committed. Leaving candidate mode. [' Sitzung None
+    -> {10: 'hidden', 20: 'visible', 50: 'eigen', 51: 'rest', 52: 'auftrag', 53: 'eigen53'} []
+  51 verborgen ['netk'] ok
+    offen, Sitzung 5927 y [

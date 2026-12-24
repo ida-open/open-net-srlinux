@@ -1,0 +1,6 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 3 bis 5, Recht waehrend des Entwurfs entzogen: policy
+  verwerfen: Sitzung 109, Entzug ok | At line 5: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=50]: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry 50 description neu' Error: Discard failed [SITZUNG ENDE] | frei nach 0.0s | Sitzungen [] | Geraet unveraendert | V oeffnet und uebernimmt [['', ''], ['SITZUNG WEG', 'SITZUNG WEG'], ['SITZUNG WEG', 'SITZUNG WEG']] -> {10: 'hidden', 20: 'visible', 50: 'eigen', 74: 'v'}  <<< WIRKT SPAETER
+  quit: Sitzung 122, Entzug ok | [SITZUNG ENDE] | frei nach 0.0s | Sitzungen [] | Geraet unveraendert | V oeffnet und uebernimmt [['', ''], ['SITZUNG WEG', 'SITZUNG WEG'], ['SITZUNG WEG', 'SITZUNG WEG']] -> unveraendert
+  trennen: Sitzung 135, Entzug ok |  | frei nach 0.1s | Sitzungen [] | Geraet unveraendert | V oeffnet und uebernimmt [['', ''], ['SITZUNG WEG', 'SITZUNG WEG'], ['SITZUNG WEG', 'SITZUNG WEG']] -> unveraendert

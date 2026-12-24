@@ -1,0 +1,14 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### NETCONF: welche Regeln gelten? Rolle verbietet 10; Policy je Zeile
+  ohne Policy (True) | ux true ok: NETCONF [20, 50] | gNMI [20, 50] | NETCONF schreiben20 ok
+  ohne Policy (True) | ux false ok: NETCONF [20, 50] | gNMI [20, 50] | NETCONF schreiben20 ok
+  Policy P (kein Verbot) (ok) | ux true ok: NETCONF [10, 20, 50] | gNMI [10, 20, 50] | NETCONF schreiben20 ok
+  Policy P (kein Verbot) (ok) | ux false ok: NETCONF [20, 50] | gNMI [20, 50] | NETCONF schreiben20 ok
+  Policy verbietet 10 (ok) | ux true ok: NETCONF [20, 50] | gNMI [20, 50] | NETCONF schreiben20 ok
+  Policy verbietet 10 (ok) | ux false ok: NETCONF [20, 50] | gNMI [20, 50] | NETCONF schreiben20 ok
+  Policy ohne acl (ok) | ux true ok: NETCONF [] | gNMI [] | NETCONF schreiben20 FEHLER operation-failed:  Error [PermissionDenied]: No authorization to read: &apos;/ acl&
+  Policy ohne acl (ok) | ux false ok: NETCONF [] | gNMI [] | NETCONF schreiben20 FEHLER operation-failed:  Error [PermissionDenied]: No authorization to read: &apos;/ acl&
+  Policy nur READ acl (ok) | ux true ok: NETCONF [10, 20, 50] | gNMI [10, 20, 50] | NETCONF schreiben20 FEHLER operation-failed:  Error [PermissionDenied]: No authorization to execute command: &
+  Policy nur READ acl (ok) | ux false ok: NETCONF [20, 50] | gNMI [20, 50] | NETCONF schreiben20 FEHLER operation-failed:  Error [PermissionDenied]: No authorization to execute command: &
+  Ende ok

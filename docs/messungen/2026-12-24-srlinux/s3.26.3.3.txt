@@ -1,0 +1,38 @@
+rolle ok
+### 3 Grundlage
+  ohne Einschraenkung | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[true] ALL=[true] | Liste=[10, 20]
+  ohne Einschraenkung | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[false] ALL=[false] | Liste=[20]
+### 3a ohne Authz-Policy: Rotate durch k: ok
+   aktive version danach: vonk
+### 3b Rolle
+  cfg ok
+  Rolle verbietet system configuration pathz | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[true] ALL=[true] | Liste=[10, 20]
+  Rolle verbietet system configuration pathz | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[20]
+  cfg ok
+  Rolle verbietet ganzes system | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[true] ALL=[true] | Liste=[10, 20]
+  Rolle verbietet ganzes system | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[20]
+### 3b Pathz verbietet den Pfad
+  Pathz verbietet use-exclusively | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[10, 20]
+  Pathz verbietet use-exclusively | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[20]
+  Pathz ohne Erlaubnis fuer pathz | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[10, 20]
+  Pathz ohne Erlaubnis fuer pathz | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[20]
+  Pathz verbietet pathz | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[10, 20]
+  Pathz verbietet pathz | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[] ALL=[] | Liste=[20]
+### 3b Rolle ohne gnsi: ok
+  Rolle ohne gnsi | true: Pathz.Get=FEHLER PERMISSION_DENIED: User 'k' is not authorized to use service 'srlinux-gnsi' | ux CONFIG=[true] ALL=[true] | Liste=[10, 20]
+  Rolle ohne gnsi | false: Pathz.Get=FEHLER PERMISSION_DENIED: User 'k' is not authorized to use service 'srlinux-gnsi' | ux CONFIG=[false] ALL=[false] | Liste=[20]
+  zurueck ok
+### 3a Authz
+  aktiv: version: "2023-06-01" created_on: 1798105284 policy: "{\n \"name\": \"Default policy\",\n \"allow_rules\": [\n {\n \"name\": \"admin-access\",\n \"source\": {\n \"principals\": [\n \"*\"\n ]\n },\n \"request\": {\n \"paths\": [\n \"/*\",\n \"\"\n ]\n }\n }\n ]\n}\n" 
+  Authz-Rotate v: ok
+  aktiv: version: "a1" created_on: 1 policy: "{\"name\": \"a\", \"allow_rules\": [{\"name\": \"v\", \"source\": {\"principals\": [\"v\"]}, \"request\": {\"paths\": [\"*\"]}}, {\"name\": \"k\", \"source\": {\"principals\": [\"k\"]}, \"request\": {\"paths\": [\"/gnsi.pathz.v1.Pathz/Get\", \"/gnmi.gNMI/Get\", \"/gnmi.gNMI/Set\"]}}]}" 
+  Authz: k nur Pathz.Get + gNMI | true: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[true] ALL=[true] | Liste=[10, 20]
+  Authz: k nur Pathz.Get + gNMI | false: Pathz.Get=VOLLSTAENDIG | ux CONFIG=[false] ALL=[false] | Liste=[20]
+  Rotate durch k: FEHLER PERMISSION_DENIED: User 'k' is not authorized to use rpc '/gnsi.pathz.v1.Pathz/Rotate'
+  version danach: v1
+  Authz.Rotate durch k: FEHLER PERMISSION_DENIED: User 'k' is not authorized to use rpc '/gnsi.authz.v1.Authz/Rotate'
+  Rotate durch v: ok
+  Authz-Rotate v (k ohne Pathz.Get): ok
+  Authz verbietet Pathz.Get | true: Pathz.Get=FEHLER PERMISSION_DENIED: User 'k' is not authorized to use rpc '/gnsi.pathz.v1.Pathz/Get' | ux CONFIG=[true] ALL=[true] | Liste=[10, 20]
+  Authz verbietet Pathz.Get | false: Pathz.Get=FEHLER PERMISSION_DENIED: User 'k' is not authorized to use rpc '/gnsi.pathz.v1.Pathz/Get' | ux CONFIG=[false] ALL=[false] | Liste=[20]
+### Ende Parsing error: Unknown token 'gnsi'. Options are ['#', '>', '>>', 'client', 'gnoi', 'statistics', '|'] 

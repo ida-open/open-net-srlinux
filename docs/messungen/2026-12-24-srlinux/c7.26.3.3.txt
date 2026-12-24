@@ -1,0 +1,23 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  aufgeraeumt Nothing to commit. Leaving candidate mode. 
+### 8
+  Bindung sichtbar: ok ok Filter da True, Bindungen 1/1 True 1/2 True
+    K loest Bindung und loescht Filter: FEHLER FAILED_PRECONDITION: Error in path: .acl.acl-filter{.type=="ipv4"&&.name=="n0"}
+    [FailedPrecondition] Deleting object which is referenced by .acl.interface{.interface-id=="ethernet-1/2.0"}.input.acl-filter | Filter da True, Bindungen 1/1 True 1/2 True
+  Bindung vor K verborgen: ok ok Filter da True, Bindungen 1/1 True 1/2 True
+    K loest Bindung und loescht Filter: FEHLER FAILED_PRECONDITION: Error in path: .acl.acl-filter{.name=="n0"&&.type=="ipv4"}
+    [FailedPrecondition] Deleting object which is referenced by .acl.interface{.interface-id=="ethernet-1/2.0"}.input.acl-filter | Filter da True, Bindungen 1/1 True 1/2 True
+### 6 K sieht in der CLI (Rolle verbietet 10)
+  ohne Policy, ux true: ['20']
+  P, ux true: ['10', '20', '50']
+  P, ux false: ['20']
+  Policy verbietet 10, ux true: ['20', '50']
+### fester Name, zuerst verwerfen
+  Rest liegt ['netk']
+  ohne Recht verwerfen: At line 2: Error: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51'  | frei 0.0s ['netk']
+  mit Recht verwerfen: All changes have been discarded. Leaving candidate mode.  [] | leer verwerfen: Nothing to discard. Leaving candidate mode. 
+  dann neuer Auftrag: All changes have been committed. Leaving candidate mode.  [10, 20, 50, 52] []
+### Netz weg ohne Abmeldung
+  nach 482s: V schreibt: FEHLER ABORTED: Cannot start an exclusive configuration session (there is another exclusive configuration session in progress: session id 1034 usernam | K entzieht ueber gNMI: FEHLER ABORTED: Cannot start an exclusive configuration session (there is another exclusive configuration session in pro | Sitzung  session 1034 { type private name netk exclusive true username k started "2026-12-24T11:44:52.267Z (8 minutes ago)" } 
+  Admin clear: /system/configuration/session[id=1034]: Cleared session '1034'  | frei 0.0s | 51 da False

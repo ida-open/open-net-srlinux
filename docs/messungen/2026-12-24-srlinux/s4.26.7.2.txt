@@ -1,0 +1,29 @@
+cfg ok
+### 4
+  ohne Verbot: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot fuer k: Liste=[20] einzeln10=[{}] | Pathz.Get vollst.
+  Verbot fuer Gruppe g1 mit k: Liste=[20] einzeln10=[{}] | Pathz.Get vollst.
+  Verbot fuer Gruppe g1 ohne k: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot fuer Gruppe kr (Rollenname), nicht definiert: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot fuer Gruppe kr (Rollenname), definiert ohne k: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot fuer Gruppe kr (Rollenname), leer definiert: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Platzhalter sequence-id=*: Liste=[] einzeln10=[{}] | Pathz.Get vollst.
+  Platzhalter name=* type=*, 10: Liste=[20] einzeln10=[{}] | Pathz.Get vollst.
+  ohne Schluessel, entry: Liste=[] einzeln10=[{}] | Pathz.Get vollst.
+  Element *: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Element ...: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Origin openconfig: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Origin srl_nokia: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Origin native: Liste=[20] einzeln10=[{}] | Pathz.Get vollst.
+  Origin cli: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Origin rfc7951: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Origin unsinn: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot nur Schreiben: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Benutzer * verboten: Liste=[10, 20] einzeln10=[{"description": "hidden", "action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot Feld description in 10: Liste=[10, 20] einzeln10=[{"action": {"accept": {}}}] | Pathz.Get vollst.
+  Verbot fuer k und Erlaubnis Gruppe: Liste=[20] einzeln10=[{}] | Pathz.Get vollst.
+  ohne Erlaubnis fuer acl: Liste=[] einzeln10=[{}] | Pathz.Get vollst.
+  nur Eintrag 20 erlaubt: Liste=[20] einzeln10=[{}] | Pathz.Get vollst.
+  Erlaubnis nur fuer Gruppe kr, undefiniert: Liste=[] einzeln10=[{}] | Pathz.Get vollst.
+  Ruecksetzen ok
+### Rollenregel hinter true: set / system configuration role kr rule / action write set / system configuration role kr rule "acl acl-filter * type * entry 10" action deny 

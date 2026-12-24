@@ -1,0 +1,11 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 4 Rest, V aendert, K verwirft und uebernimmt
+  nur neuer Eintrag ok Rest '' ['netk'] | V: ok {10: 'hidden', 20: 'v20', 50: 'v50', 53: 'eigen53', 55: 'v55'}
+    diff vorher 
+    discard stay  | diff '' | K sieht im Entwurf 
+    diff vor commit  | commit  -> {10: 'hidden', 20: 'v20', 50: 'v50', 52: 'auftrag', 53: 'eigen53', 55: 'v55'} []
+  neu, geaendert, geloescht ok Rest '' ['netk'] | V: ok {10: 'hidden', 20: 'v20', 50: 'v50', 53: 'eigen53', 55: 'v55'}
+    diff vorher 
+    discard stay  | diff '' | K sieht im Entwurf 
+    diff vor commit  | commit  -> {10: 'hidden', 20: 'v20', 50: 'v50', 52: 'auftrag', 53: 'eigen53', 55: 'v55'} []

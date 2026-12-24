@@ -1,0 +1,3 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  Netz weg, WERKSEINSTELLUNG, Terminal (cfg ok, Sitzung 933): FREI nach 894s | gNMI-Entzug ok | Sitzung danach []  | Rest ['netk'] 51 im Geraet False | K diff 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' | K discard 'All changes have been discarded. Leaving candidate mode. ' -> []

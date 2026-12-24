@@ -1,0 +1,6 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 7 system configuration idle-timeout 1 Minute
+  Wert ok
+  offene, untaetige Sitzung 2040 : Rest noch da nach 150s
+   Sitzung noch exklusiv True | diff '' | V FEHLER ABORTED: Cannot start an exclusive configuration session (there is another exclusiv | commit '' {10: 'hidden', 20: 'visible', 50: 'eigen', 51: 'offen', 53: 'eigen53'}

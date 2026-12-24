@@ -1,0 +1,28 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 14 Rechteaenderung waehrend der Sperre, Teil 2
+  Rolle vorab ok
+  aendern50 | Schreibverbot waehrend Sperre: ok |  discard: FEHLER access-denied:  Error [PermissionDenied]: Permission denied  ('ok', 'ok') | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  aendern50 | Schreibverbot waehrend Sperre: ok |  unlock: ('ok', 'ok')  | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  aendern50 | Schreibverbot waehrend Sperre: ok |  trennen:   | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  aendern50 | Schreibverbot waehrend Sperre: ok |  commit: ok ('ok', 'ok', 'ok') | Geraet geaendert {10: 'hidden', 20: 'visible', 50: 'neu'} | V commit ok
+  Grundstand ok
+  anlegen51 | Schreibverbot waehrend Sperre: ok |  discard: FEHLER access-denied:  Error [PermissionDenied]: Permission denied  ('ok', 'ok') | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  anlegen51 | Schreibverbot waehrend Sperre: ok |  unlock: ('ok', 'ok')  | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  anlegen51 | Schreibverbot waehrend Sperre: ok |  trennen:   | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  anlegen51 | Schreibverbot waehrend Sperre: ok |  commit: ok ('ok', 'ok', 'ok') | Geraet geaendert {10: 'hidden', 20: 'visible', 50: 'eigen', 51: 'neu'} | V commit ok
+  Grundstand ok
+  loeschen50 | Schreibverbot waehrend Sperre: ok |  discard: FEHLER access-denied:  Error [PermissionDenied]: Permission denied  ('ok', 'ok') | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  loeschen50 | Schreibverbot waehrend Sperre: ok |  unlock: ('ok', 'ok')  | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  loeschen50 | Schreibverbot waehrend Sperre: ok |  trennen:   | Geraet unveraendert | V commit ok  <<< BLEIBT IM ENTWURF  <<< WIRKT SPAETER
+  Grundstand ok
+  loeschen50 | Schreibverbot waehrend Sperre: ok |  commit: ok ('ok', 'ok', 'ok') | Geraet geaendert {10: 'hidden', 20: 'visible'} | V commit ok
+  Ende

@@ -1,0 +1,10 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 6 Wert bei offener Verbindung aendern
+  0 -> 10 (ok): Verbindung lebt True, ['', '']
+  STOP nach Aenderung 0->10 (Sitzung 1797): NICHT FREI nach 80s | Geraet {10: 'hidden', 20: 'visible', 50: 'eigen', 53: 'eigen53'} ['netk']
+    nach CONT mit wartendem commit: '' Prozess beendet None -> {10: 'hidden', 20: 'visible', 50: 'eigen', 51: 'alt0', 53: 'eigen53'} Sitzung None
+  10 -> 0 (ok): Verbindung lebt True, ['', '']
+  STOP nach Aenderung 10->0 (Sitzung 1888): FREI nach 39s | Geraet {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'} ['netk']
+    nach CONT mit wartendem commit: 'Connection to 172.17.0.5 closed by remote host. [SITZUNG ENDE]' Prozess beendet 255 -> {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'} Sitzung None
+  Anmeldungen nach Aenderung: [(0.0, 'ssh: connect to host 172.17.0.5 port 22: Connectio'), (2.1, ''), (4.2, ''), (6.0, '')] ... [(9.2, '')]

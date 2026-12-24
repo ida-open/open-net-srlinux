@@ -1,0 +1,8 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 13 nur eigene Eintraege, 10 per Policy verborgen; K sieht [20, 50]
+  discard: ('ok', 'ok') ('ok', 'ok') -> ok | V commit ok | [10, 20, 50]
+  unlock: ('ok', 'ok') ('ok', 'ok') -> ('ok', 'ok') | V commit ok | [10, 20, 50]
+  trennen: ('ok', 'ok') ('ok', 'ok') ->  | V commit ok | [10, 20, 50]
+  gNMI Set von K unter eigener NETCONF-Sperre: ok ok FEHLER ABORTED: Running configuration is locked by another session (session id 6836 username 'k') [10, 20, 50]
+  dasselbe, nur candidate gesperrt: ok [10, 20, 50, 77]

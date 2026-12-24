@@ -1,0 +1,22 @@
+setup: ok
+### 1a true ohne Policy
+-- ohne Policy: k Liste=[20] v Liste=[10, 20] | ux k: CONFIG=[true] STATE=[] ALL=[true]
+   Pathz.Get ACTIVE k: FEHLER FAILED_PRECONDITION: Pathz authorization policy is not active (cannot get active instance)
+   Pathz.Get SANDBOX k: FEHLER FAILED_PRECONDITION: Pathz authorization policy is not being rotated (cannot get sandbox instance)
+   Pathz.Get ACTIVE v: FEHLER FAILED_PRECONDITION: Pathz authorization policy is not active (cannot get active instance)
+### 1b P aktivieren
+   Rotate v: ok
+   Pathz.Get k: version: "v1" created_on: 1 policy { rules { id: "k-acl" user: "k" path { elem { name: "acl" } } action: ACTION_PERMIT mode: MODE_READ } rules { id: "k-if" user: "k" path { elem { name: "interface" key { key: "name" value: "*" } } } action: ACTION_PERMIT mode: MODE_READ } rules { id: "k-pz" user: "k" path { elem { name: "system" } elem { name: "configuration" } elem { name: "pathz" } } action: ACTION_PERMIT mode: MODE_READ } rules { id: "v-r" user: "v" path { } action: ACTION_PERMIT mode: MODE_READ } rules { id: "v-w" user: "v" path { elem { name: "system" } } action: ACTION_PERMIT mode: MODE_WRITE } rules { id: "v-wa" user: "v" path { elem { name: "acl" } } action: ACTION_PERMIT mode: MODE_WRITE } rules { id: "v-wi" user: "v" path { elem { name: "interface" key { key: "name" value: "*" } } } action: ACTION_PERMIT mode: MODE_WRITE } } 
+   vollstaendig: True
+-- mit P, true: k Liste=[10, 20] v Liste=[10, 20] | ux k: CONFIG=[true] STATE=[] ALL=[true]
+   k Interfaces: [{"srl_nokia-interfaces:interface": [{"name": "mgmt0", "admin-state": "enable"}]}]
+   k fremder Pfad /system/name: [{}]
+### 2 false
+   cfg false: ok
+-- mit P, false: k Liste=[20] v Liste=[10, 20] | ux k: CONFIG=[false] STATE=[] ALL=[false]
+   cfg geloescht: ok
+-- mit P, Wert nicht gesetzt: k Liste=[10, 20] v Liste=[10, 20] | ux k: CONFIG=[] STATE=[] ALL=[true]
+   cfg true: ok
+-- mit P, true: k Liste=[10, 20] v Liste=[10, 20] | ux k: CONFIG=[true] STATE=[] ALL=[true]
+   k Container pathz: {'CONFIG': '[{"use-exclusively": true}]', 'STATE': '[{"policy": [{"instance": "ACTIVE", "version": "v1", "created-on": "1970-01-01T00:00:01.000Z", "policy": "{\\n \\"rules\\": [\\n {\\n \\"id\\": \\"k-acl\\",\\n \\"user\\": ', 'ALL': '[{"collect-policy-success-failure-counters": false, "use-exclusively": true, "policy": [{"instance": "ACTIVE", "version": "v1", "created-on": "1970-01-01T00:00:'}
+   einzeln10 k: [{"description": "hidden"}]

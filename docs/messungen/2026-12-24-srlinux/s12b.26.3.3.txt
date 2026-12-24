@@ -1,0 +1,25 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 8 mit wirklich verborgenem Eintrag 10
+  Rolle, ohne Policy: K sieht [20, 50]
+    discard: lock ('ok', 'ok') | loeschen ok | validate ok | FEHLER operation-failed:  Error [PermissionDenied]: No authorization to execute command: &apos;delete / acl acl-filter t1 type ipv4 entry 10&apos;  ('ok', 'ok') | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+    unlock: lock ('ok', 'ok') | loeschen ok | validate ok | ('ok', 'ok')  | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+    trennen: lock ('ok', 'ok') | loeschen ok | validate ok |   | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+  Rolle, P, ux false: K sieht [20, 50]
+    discard: lock ('ok', 'ok') | loeschen ok | validate ok | FEHLER operation-failed:  Error [PermissionDenied]: No authorization to execute command: &apos;delete / acl acl-filter t1 type ipv4 entry 10&apos;  ('ok', 'ok') | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+    unlock: lock ('ok', 'ok') | loeschen ok | validate ok | ('ok', 'ok')  | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+    trennen: lock ('ok', 'ok') | loeschen ok | validate ok |   | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+  Policy verbietet 10, ux true: K sieht [20, 50]
+    discard: lock ('ok', 'ok') | loeschen ok | validate ok | FEHLER operation-failed:  Error [PermissionDenied]: No authorization to execute command: &apos;delete / acl acl-filter t1 type ipv4 entry 10&apos;  ('ok', 'ok') | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+    unlock: lock ('ok', 'ok') | loeschen ok | validate ok | ('ok', 'ok')  | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+    trennen: lock ('ok', 'ok') | loeschen ok | validate ok |   | vorher [10, 20, 50] | V commit ok | danach []  <<< VERLUST
+  Grundstand ok
+  Ende ok

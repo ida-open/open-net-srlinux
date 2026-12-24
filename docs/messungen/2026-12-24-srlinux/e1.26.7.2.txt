@@ -1,0 +1,23 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### ohne Terminal, Shell
+  1 Sitzung ueber gNMI als K: 0.18 [{"session": [{"id": 53, "type": "private", "name": "netk", "exclusive": true, "username": "k", "started": "2026-12-24T16:22:25.593Z"}]}] | Admin  session 53 { type private name netk exclusive true username k started "2026-12-24T16:22:25.593Z (now)" }  | Ausgabe bis jetzt b''
+  2 nach discard stay, Eingabe offen: b''
+    + info flat from running / system aaa: 0 Byte in 6.0s, Bestaetigung False b''
+    + info detail flat from running / system: 0 Byte in 6.0s, Bestaetigung False b''
+    + info from state / system: 0 Byte in 6.0s, Bestaetigung False b''
+    nach EOF: 6617 Byte, Bestaetigung insgesamt True | Laenge gesamt 6617 b'      rule / {\n                action write\n            }\n        }\n    }\n    ssh-server mgmt {\n        timeout 0\n    }\n'
+### ohne Terminal, sr_cli
+  1 Sitzung ueber gNMI als K: None [] | Admin  | Ausgabe bis jetzt b", 'references', 'routing-policy', 'save', 'show', 'source', 'ssh', 'system', 'tcptraceroute', 'tech-support', 'tools', 'traceroute', 'traceroute6', 'tree', 'tunnel', 'tunnel-interface', 'watch', '{']\n"
+  2 nach discard stay, Eingabe offen: b''
+    + info flat from running / system aaa: 0 Byte in 0.0s, Bestaetigung False b''
+    + info detail flat from running / system: 0 Byte in 0.0s, Bestaetigung False b''
+    + info from state / system: 0 Byte in 0.0s, Bestaetigung False b''
+    nach EOF: 0 Byte, Bestaetigung insgesamt False | Laenge gesamt 512 b''
+### ohne Terminal, sr_cli -d
+  1 Sitzung ueber gNMI als K: None [] | Admin  | Ausgabe bis jetzt b''
+  2 nach discard stay, Eingabe offen: b", 'references', 'routing-policy', 'save', 'show', 'source', 'ssh', 'system', 'tcptraceroute', 'tech-support', 'tools', 'traceroute', 'traceroute6', 'tree', 'tunnel', 'tunnel-interface', 'watch', '{']\n"
+    + info flat from running / system aaa: 0 Byte in 0.0s, Bestaetigung False b''
+    + info detail flat from running / system: 0 Byte in 0.0s, Bestaetigung False b''
+    + info from state / system: 0 Byte in 0.0s, Bestaetigung False b''
+    nach EOF: 0 Byte, Bestaetigung insgesamt False | Laenge gesamt 512 b''

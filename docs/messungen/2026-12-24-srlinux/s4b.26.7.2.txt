@@ -1,0 +1,25 @@
+cfg ok
+  READ /acl, dann WRITE /acl: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  WRITE /acl, dann READ /acl: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  nur WRITE /acl: Liste=[10, 20] Leseverbot=False schreiben20=ok
+  READ /acl, WRITE-Verbot /acl: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  WRITE-Verbot /acl, READ /acl: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl, WRITE Eintrag 10: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl, WRITE-Verbot Eintrag 10: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl, WRITE Eintrag *: Liste=[10, 20] Leseverbot=False schreiben20=ok
+  READ /acl Gruppe, WRITE-Verbot /acl Benutzer: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl Benutzer, WRITE-Verbot Eintrag 10 Gruppe: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl Gruppe, WRITE Eintrag 10 Benutzer: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl, READ Eintrag 20: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl, READ description in 10: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl fuer k und fuer v mit Verbot auf 10: Liste=[10, 20] Leseverbot=True schreiben20=PERMISSION_DENIED
+  READ nur /acl/acl-filter[*][*]: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ / und WRITE /acl: Liste=[10, 20] Leseverbot=False schreiben20=ok
+  READ / und WRITE-Verbot /acl: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ /acl origin native + WRITE-Verbot 10 ohne origin: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  READ-Regel ohne Aktion auf 10: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  Verbot auf 10 ohne Modus: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  Regel auf 10 ohne Aktion und Modus: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+  Verbot auf 10 ohne Benutzer: Liste=[10, 20] Leseverbot=True schreiben20=PERMISSION_DENIED
+  doppelte Kennung: Liste=[10, 20] Leseverbot=False schreiben20=PERMISSION_DENIED
+Ende ok

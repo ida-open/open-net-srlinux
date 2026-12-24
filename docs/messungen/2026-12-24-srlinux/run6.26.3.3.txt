@@ -1,0 +1,59 @@
+### 3 bis 5: policy
+  kill: Sitzung 684, Entzug ok | FEHLER operation-failed: Error [Internal]: Generic Error - session not found | K commit danach: | V-Aenderung bleibt False, 51 da True | frei nach nach 12s NICHT frei: FEHLER ABORTED: Cannot start an exclusive configuration session (there is another exclusive configuration session in pro | Geraet {10: 'hidden', 20: 'visible', 50: 'neu', 51: 'neu'}
+      V: ['Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. '] root: 'Nothing to commit. Leaving candidate mode. ' -> unveraendert
+      K danach ohne Recht: '', commit 'Nothing to commit. Leaving candidate mode. ' -> unveraendert | mit Recht: ''
+  commit: Sitzung 761, Entzug ok |  | frei nach 0.0s | Geraet {10: 'hidden', 20: 'visible', 50: 'neu', 51: 'neu'}
+      V: ['Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. '] root: 'Nothing to commit. Leaving candidate mode. ' -> unveraendert
+      K danach ohne Recht: '', commit 'Nothing to commit. Leaving candidate mode. ' -> unveraendert | mit Recht: ''
+### 3 bis 5: remove
+  trennen: Sitzung 787, Entzug ok |  | frei nach 0.0s | Geraet unveraendert
+      V: ["At line 1: Error: Cannot start a private configuration session for candidate name 'private-k' by user 'v' (the candidate", "At line 1: Error: Cannot start a configuration session for candidate name 'private-k' by user 'v' (cannot use private ca", 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. '] root: '' -> unveraendert
+      K danach ohne Recht: '', commit 'All changes have been committed. Leaving candidate mode. ' -> {10: 'hidden', 20: 'visible', 50: 'neu', 51: 'neu'} <<< K UEBERNIMMT REST | mit Recht: ''
+  quit: Sitzung 808, Entzug ok | [SITZUNG ENDE] | frei nach 0.0s | Geraet unveraendert
+      V: ["At line 1: Error: Cannot start a private configuration session for candidate name 'private-k' by user 'v' (the candidate", "At line 1: Error: Cannot start a configuration session for candidate name 'private-k' by user 'v' (cannot use private ca", 'Nothing to commit. Leaving candidate mode. ', 'Nothing to commit. Leaving candidate mode. '] root: '' -> unveraendert
+      K danach ohne Recht: '', commit 'All changes have been committed. Leaving candidate mode. ' -> {10: 'hidden', 20: 'visible', 50: 'neu', 51: 'neu'} <<< K UEBERNIMMT REST | mit Recht: ''
+### JSON-RPC
+  Dienste ok
+  ohne Entwurf: {"result": [{}], "id": 1, "jsonrpc": "2.0"} True
+  mit Entwurf von K: {"error": {"code": -1, "message": "Cannot start an exclusive configuration session (there is another exclusive configuration session in progress: session id 831 username 'k' candidate name 'private-k')"}, "id": 1, "jsonrpc": "2.0" False
+### 6 Rechte in der CLI (Rolle verbietet 10)
+  ohne Policy, ux true: K sieht [], setzt {20: 'All changes have been discarded. Leaving candidate mode. ', 10: "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry"}
+  P, ux true: K sieht [], setzt {20: 'All changes have been discarded. Leaving candidate mode. ', 10: 'All changes have been discarded. Leaving candidate mode. '}
+  P, ux false: K sieht [], setzt {20: 'All changes have been discarded. Leaving candidate mode. ', 10: "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry"}
+  Policy verbietet 10, ux true: K sieht [], setzt {20: 'All changes have been discarded. Leaving candidate mode. ', 10: "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry"}
+  Policy nur READ acl, ux true: K sieht [], setzt {20: "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry", 10: "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry"}
+### eigener Name je Auftrag, Reste
+  Rest 0: ''
+  Entwuerfe ['kp', 'kp2', 'kp3', 'kq', 'lauf0', 'lauf1', 'lauf2', 'lauf3', 'lauf4', 'lauf5']
+  V schreibt danach (gNMI, CLI, NETCONF): FEHLER RESOURCE_EXHAUSTED: Reached maximum of 10 configuration candidates | At line 1: Error: Reached maximum of 10 configuration candidates 
+  K neuer Name ohne Recht, commit: At line 1: Error: Reached maximum of 10 configuration candidates  False
+  K verwirft alten Rest ohne Recht: At line 2: Error: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51' 
+  K verwirft alten Rest mit Recht: insert / acl acl-filter t1 type ipv4 entry 51 description rest0 All changes have been discarded. Leaving candidate mode. 
+  Admin raeumt auf: /system/configuration/candidate[name=lauf1]: Cleared candidate 'lauf1' 
+  Entwuerfe ['kp', 'kp2', 'kp3', 'kq', 'lauf2', 'lauf3', 'lauf4', 'lauf5']
+### 7 mehrere Filter an einem Interface
+  1 neue Filter + Bindung in einem Set (K): ok | interface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv
+  2 neue Filter + Bindung in einem Set (K): FEHLER INVALID_ARGUMENT: Error in path: .acl.interface{.interface-id=="ethernet-1/1.0"}.input.acl-filter{.type=="ipv4"&&.name=="n1"}
+    [InvalidArgument] Exceeding maximum filters under a single subinterface on this platform. Max | terface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv4 
+  3 neue Filter + Bindung in einem Set (K): FEHLER INVALID_ARGUMENT: Error in path: .acl.interface{.interface-id=="ethernet-1/1.0"}.input.acl-filter{.name=="n1"&&.type=="ipv4"}
+    [InvalidArgument] Exceeding maximum filters under a single subinterface on this platform. Max | terface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv4 
+  4 neue Filter + Bindung in einem Set (K): FEHLER INVALID_ARGUMENT: Error in path: .acl.interface{.interface-id=="ethernet-1/1.0"}.input.acl-filter{.name=="n1"&&.type=="ipv4"}
+    [InvalidArgument] Exceeding maximum filters under a single subinterface on this platform. Max | terface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv4 
+  6 neue Filter + Bindung in einem Set (K): FEHLER FAILED_PRECONDITION: Error in path: .acl.interface{.interface-id=="ethernet-1/1.0"}.input
+    [FailedPrecondition] Too many elements of acl-filter, 6 present but requires at most 4
+ | terface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv4 
+  Einzeln dazu: erster ok | zweiter FEHLER INVALID_ARGUMENT: Error in path: .acl.interface{.interface-id=="ethernet-1/1.0"}.input.acl-filter{.name=="n1"&&.type=="ipv4"}
+    [InvalidArgument] Exceeding maximum filters under a single subinterface on this platform. Max | / acl interface ethernet-1/1.0 input acl-filter n0 type ipv4 set / acl interface ethernet-1/2.0 interface-ref interface ethernet-1/2 set / acl interface ethernet-1/2.0 interface-ref subinterface 0 set / acl interface ethernet-1/2.0 input acl-filter t1 type ipv
+  Modell: 1:1966- description 2-1967- "Container for ACL filters that apply to ingress traffic on the subinterface"; 3-1968: list acl-filter { 4:1969- key "name type"; 5:1970- max-elements 4; 6:1971- ordered-by user; 7:1972- description 8-1973- "MAC, IPv4, IPv6 ACL filter(s) to be applied on this subinterface direction 9-1974- 10-1975- On 7220 and 7250 IXR platforms only a single MAC, IPv4 or IPv6 filter is supported."; 11-1976- leaf name { 12-1977- type leafref { 13-1978- path "/acl/acl-filter/name"; 14-1979- } 15-1980- must "not (. = 'system' or . = 'capture')" { 16-1981- error-message "The acl-filter name must not be system or capture"; 17-1982- } 18-1983- } 19-1984- leaf type { 20-1985- type leafref { 21-1986- path "/acl/acl-filter[name=current()/../name]" -- 30:1995- description 31-1996- "Container for policer scope=subinterface and per-entry-statistics=false statistics"; 32--- 33:2009- description 34-2010- "Container for ACL filters that apply to egress traffic on the subinterface"; 35-2011: list acl-filter { 36:2012- key "name type"; 37:2013- max-elements 4; 38:2014- ordered-by user; 39:2015- description 40-2016- "MAC, IPv4, IPv6 ACL filter(s) to be applied on this subinterface direction 41-2017- 42-2018- On 7220 and 7250 IXR platforms only a single MAC, IPv4 or IPv6 filter is supported."; 43-2019- leaf name { 44-2020- type leafref { 45-2021- path "/acl/acl-filter/name"; 46-2022- } 47-2023- must "not (. = 'system' or . = 'capture')" { 48-2024- error-message "The acl-filter name must not be system or capture"; 49-2025- } 50-2026- } 51-2027- leaf type { 52-2028- type leafref { 53-2029- path "/acl/acl-filter[name=current()/../name]" -- 68:2065- key "name type"; 69:2066- description 70-2067- "List of MAC, IPv4, IPv6 filter policies"; 71-2068- leaf name { 72:2069- description 73-2070- "ACL Filter policy name"; 74-2071- type srl_nokia-comm:name; 75-2072- must "not (. = 'system')" { 76-2073- srl_nokia-ext:if-feature "not srl_nokia-feat:system-filter"; 77-2074- error-message "On the current platform, system filters are not supported"; 78-2075- } 79-2076- } 80-2077- leaf type { 81:2078- description 82-2079- "Defines the type of ACL filter: 83-2080- ipv4: IPv4 ACL filter 84-2081- ipv6: IPv6 ACL filter 85-2082- mac: MAC ACL filter"; 86-2083- type enumeration { 87-2084- enum ipv4 { 88-2085- value 1; 89-2086- } 90-2087- enum ipv6 { 91-2088- value 2; 92-2089- } 93-2090- enum mac { 94-2091- if-feature "srl_nokia-feat:acl-filter-mac"; 95-2092- value 3; -- 97:2186- description 98-2187- "Container for ACL."; 99-2188: list acl-filter { 100:2189- key "name type"; 101:2190- des
+### 8 Entzug, wenn V den Filter an ein zweites Interface gebunden hat
+  K sieht alles: angelegt ok, V bindet FEHLER INVALID_ARGUMENT: Error in path: .acl.interface{.interface-id=="ethernet-1/2.0"}.input.acl-filter{.name=="n0"&&.type=="ipv4"}
+    [InvalidArgument] Exceeding maximum filters under a single subinterface on this platform. Max
+    K loest eigene Bindung und loescht Filter: ok | Filter da False, Bindungen 1/1 False 1/2 True
+    K loest nur Bindungseintrag + Filter: ok | Filter da False, Bindungen 1/1 False 1/2 True
+    Gegenprobe ohne zweite Bindung: ok | Filter da False, Bindungen 1/1 False 1/2 False
+  Bindung an 1/2 vor K verborgen: angelegt ok, V bindet ok
+    K loest eigene Bindung und loescht Filter: FEHLER FAILED_PRECONDITION: Error in path: .acl.acl-filter{.name=="n0"&&.type=="ipv4"}
+    [FailedPrecondition] Deleting object which is referenced by .acl.interface{.interface-id=="ethernet-1/2.0"}.input.acl-filter{.name=="n0"&&. | Filter da False, Bindungen 1/1 True 1/2 True
+    K loest nur Bindungseintrag + Filter: FEHLER FAILED_PRECONDITION: Error in path: .acl.acl-filter{.name=="n0"&&.type=="ipv4"}
+    [FailedPrecondition] Deleting object which is referenced by .acl.interface{.interface-id=="ethernet-1/2.0"}.input.acl-filter{.name=="n0"&&. | Filter da False, Bindungen 1/1 True 1/2 True
+    Gegenprobe ohne zweite Bindung: ok | Filter da False, Bindungen 1/1 False 1/2 False

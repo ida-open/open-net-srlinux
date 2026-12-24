@@ -1,0 +1,6 @@
+26.3.3 ux: Laeufe=1330 Wechsel=508 | 10 fehlt=665 davon trotz Beleg=0 (hin und zurueck=0) | 10 da, belegt=503, unbelegt=162 | Fehler=0 | Dauer median 135 ms max 417 ms | Schreibfehler=0 []
+   Ende ok
+26.3.3 policy: Laeufe=1367 Wechsel=522 | 10 fehlt=673 davon trotz Beleg=0 (hin und zurueck=0) | 10 da, belegt=534, unbelegt=160 | Fehler=0 | Dauer median 133 ms max 257 ms | Schreibfehler=0 []
+   Ende ok
+26.3.3 remove: Laeufe=1301 Wechsel=198 | 10 fehlt=374 davon trotz Beleg=0 (hin und zurueck=0) | 10 da, belegt=872, unbelegt=55 | Fehler=0 | Dauer median 136 ms max 260 ms | Schreibfehler=0 []
+   Ende ok

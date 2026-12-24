@@ -1,0 +1,24 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### 3 Rest, dann Leserecht weg, neue Sitzung, discard stay
+  neuer Eintrag 51 (SC, ok, Policy ok): Rest ['netk'] ''
+     diff '' | discard stay "At line 3: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51' Error: Discard failed [SITZUNG ENDE]"
+     danach diff 'SITZUNG WEG' '' | Geraet unveraendert True | Entwurf mit Recht: 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' ['netk']
+  neuer Eintrag 51 (TC, ok, Policy ok): Rest ['netk'] ''
+     diff ': [' | discard stay "Parsing error: Unknown token 'discard'. Options are ['!', '#', '..', '/', 'acl', 'back', 'bash', 'bfd', 'cls', 'date', 'diff', 'echo', 'enter', 'environment', 'exit', 'file', 'help', 'history', 'info', 'interface', 'list', 'monitor', 'network-instance', 'passwd', 'ping', 'ping6', 'platform', 'pwc', 'qos', 'quit', 'references', '"
+     danach diff 'Error: Diff without datastore arguments is supported only within candidate mode [' "Parsing error: Unknown token 'set'. Options are ['!', '#', '..', '/', 'acl', 'back', 'bash" | Geraet unveraendert True | Entwurf mit Recht: 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' ['netk']
+  geaenderter Eintrag 50 (SC, ok, Policy ok): Rest ['netk'] ''
+     diff '' | discard stay "At line 3: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=50]: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry 50 description rest' Error: Discard failed [SITZUNG ENDE]"
+     danach diff 'SITZUNG WEG' '' | Geraet unveraendert True | Entwurf mit Recht: 'insert / acl acl-filter t1 type ipv4 entry 50 description rest ' ['netk']
+  geloeschter Eintrag 53 (SC, ok, Policy ok): Rest ['netk'] ''
+     diff '' | discard stay "At line 3: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=53]: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 53' Error: Discard failed [SITZUNG ENDE]"
+     danach diff 'SITZUNG WEG' '' | Geraet unveraendert True | Entwurf mit Recht: 'delete / acl acl-filter t1 type ipv4 entry 53 ' ['netk']
+  51 verborgen, 54 sichtbar (SC, ok, Policy ok): Rest ['netk'] ''
+     diff '' | discard stay "At line 3: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51' Error: Discard failed insert / acl acl-filter t1 type ipv4 entry 54 description rest [SITZUNG ENDE]"
+     danach diff 'SITZUNG WEG' '' | Geraet unveraendert True | Entwurf mit Recht: 'insert / acl acl-filter t1 type ipv4 entry 51 description rest insert / acl acl-filter t1 type ipv4 entry 54 description rest ' ['netk']
+  51 nur Schreiben verboten (SC, ok, Policy ok): Rest ['netk'] ''
+     diff '' | discard stay "At line 3: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51' Error: Discard failed insert / acl acl-filter t1 type ipv4 entry 51 description rest [SITZUNG ENDE]"
+     danach diff 'SITZUNG WEG' '' | Geraet unveraendert True | Entwurf mit Recht: 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' ['netk']
+  51, ganzer Filter verborgen (SC, ok, Policy ok): Rest ['netk'] ''
+     diff '' | discard stay "At line 3: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]: No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51' Error: Discard failed [SITZUNG ENDE]"
+     danach diff 'SITZUNG WEG' '' | Geraet unveraendert True | Entwurf mit Recht: 'insert / acl acl-filter t1 type ipv4 entry 51 description rest ' ['netk']

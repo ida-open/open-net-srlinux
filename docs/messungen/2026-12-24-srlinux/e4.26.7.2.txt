@@ -1,0 +1,21 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+Rest fuer 10 Minuten: '' ['netk', 'rest10'] 17:27:06
+###### MIT Terminal, basic
+  Start b'\n--{ [FACTORY] + candidate private-exclusive netk }--[  ]--\nA:k@a086c5af68f7# ' 1226
+  Luecke: 152 Runden, rechtzeitig bestaetigt 152, Dauer 0.03 bis 0.12s, Sitzung gleich True, Versuche 1573, erfolgreich 0 b''
+  Rest ganz verborgen: bestaetigt False nach 0.09s, Antwort b"Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]:\n    No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51'\nError: Discard failed\n\n--{ [FACTORY] +* candidate private-exclusive netk }--[  ]--\nA:k@a086c5af68f7# "
+    liegt noch ['netk']
+  Rest teils verborgen: bestaetigt False nach 0.06s, Antwort b"Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]:\n    No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51'\nError: Discard failed\n\n--{ [FACTORY] +* candidate private-exclusive netk }--[  ]--\nA:k@a086c5af68f7# "
+    liegt noch ['netk']
+  Netz weg 2828 FREI nach 40s ['netk'] {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'}
+  STOP 2878 FREI nach 40s | nach CONT b' [ENDE]' 255 {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'} Sitzung None
+###### OHNE Terminal, Ausgabe nachschieben
+  Start b'' 2932
+  Luecke: 84 Runden, rechtzeitig bestaetigt 84, Dauer 0.21 bis 0.46s, Sitzung gleich True, Versuche 1103, erfolgreich 0 b''
+  Rest ganz verborgen: bestaetigt False nach 0.40s, Antwort b"At line 2: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]:\n    No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51'\nError: Discard failed\n [ENDE]"
+    liegt noch ['netk']
+  Rest teils verborgen: bestaetigt False nach 0.29s, Antwort b"At line 2: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=51]:\n    No authorization to execute command: 'delete / acl acl-filter t1 type ipv4 entry 51'\nError: Discard failed\n [ENDE]"
+    liegt noch ['netk']
+  Netz weg 4061 FREI nach 39s ['netk'] {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'}
+  STOP 4109 FREI nach 39s | nach CONT b'Connection to 172.17.0.4 closed by remote host.\r\n' 255 {10: 'hidden', 20: 'V-danach', 50: 'eigen', 53: 'eigen53'} Sitzung None

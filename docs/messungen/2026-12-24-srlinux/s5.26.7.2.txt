@@ -1,0 +1,6 @@
+26.7.2 ux: Laeufe=1328 Wechsel=494 | 10 fehlt=663 davon trotz Beleg=0 (hin und zurueck=0) | 10 da, belegt=526, unbelegt=139 | Fehler=0 | Dauer median 136 ms max 440 ms | Schreibfehler=0 []
+   Ende ok
+26.7.2 policy: Laeufe=1357 Wechsel=500 | 10 fehlt=687 davon trotz Beleg=0 (hin und zurueck=0) | 10 da, belegt=536, unbelegt=134 | Fehler=0 | Dauer median 133 ms max 371 ms | Schreibfehler=0 []
+   Ende ok
+26.7.2 remove: Laeufe=1301 Wechsel=182 | 10 fehlt=372 davon trotz Beleg=0 (hin und zurueck=0) | 10 da, belegt=888, unbelegt=41 | Fehler=0 | Dauer median 138 ms max 261 ms | Schreibfehler=0 []
+   Ende ok
