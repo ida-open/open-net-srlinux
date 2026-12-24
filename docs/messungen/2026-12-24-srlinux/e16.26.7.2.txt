@@ -1,0 +1,13 @@
+### Fremde Sitzung während clear
+  neu: discard abgewiesen True, Cleared True | Sitzungen von V ['55'] -> ['55'], von K ['57'] -> [] | V arbeitet weiter: diff '', commit '', Eintrag 55 am Gerät vonV
+  geändert: discard abgewiesen True, Cleared True | Sitzungen von V ['70'] -> ['70'], von K ['72'] -> [] | V arbeitet weiter: diff '', commit '', Eintrag 55 am Gerät vonV
+  gelöscht: discard abgewiesen True, Cleared True | Sitzungen von V ['85'] -> ['85'], von K ['87'] -> [] | V arbeitet weiter: diff '', commit '', Eintrag 55 am Gerät vonV
+### Netz weg, bevor clear gesendet wird (ssh-server timeout 10)
+   FREI nach 40s | Entwürfe ['netk']
+### NETCONF action auf den eigenen Namen
+   FEHLER unknown-element: Error [InvalidArgument]: Unknown element  | Entwürfe ['netk']
+### Regeln der Rolle ohne aktive Policy
+  Policy entfernt: /system: Pathz authorization policy has been removed (version 'v1' created on '1970-01-01T00:00:01.000Z') 
+  Rolle mit Schreibrecht auf /: {'netk': 'Ja', 'netk2': 'Ja'}
+  dazu Verbot für tools: ok {'netk': 'nein', 'netk2': 'nein'}
+  dazu Erlaubnis für den Namen: ok {'netk': 'Ja', 'netk2': 'nein'}
