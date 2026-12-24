@@ -1,0 +1,11 @@
+== e13 abriss
+### Abriss nach clear
+  Client beendet nach 0 ms: Rest liegt, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-'
+  Client beendet nach 0 ms: Rest liegt, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-'
+  Client beendet nach 5 ms: Rest liegt, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-'
+  Client beendet nach 10 ms: Rest liegt, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-'
+  Client beendet nach 20 ms: Rest liegt, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-'
+  Client beendet nach 40 ms: Rest weg, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Nothing to discard. Starting new transaction.'
+  Client beendet nach 80 ms: Rest weg, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Nothing to discard. Starting new transaction.'
+  Client beendet nach 150 ms: Rest weg, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Nothing to discard. Starting new transaction.'
+  Client beendet nach 300 ms: Rest liegt, fremder Entwurf True, Sitzung None, Gerät gleich True, nächstes discard 'Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-'

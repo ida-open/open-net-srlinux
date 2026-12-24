@@ -1,0 +1,27 @@
+== e12 ohne
+### Recht auf clear: ohne 
+  ohne eigenes Recht
+     netk: nein | netk2: nein | xnetk: nein | fremd: nein | default: nein | Sitzung von V: nein | Statistik löschen: nein | Eintrag 20 ändern: Ja
+== e12 policy /system/configuration/candidate[name=netk]
+### Recht auf clear: policy /system/configuration/candidate[name=netk]
+  Rotate: ok
+     netk: nein | netk2: nein | xnetk: nein | fremd: nein | default: nein | Sitzung von V: nein | Statistik löschen: nein | Eintrag 20 ändern: Ja
+== e12 policy /tools/system/configuration/candidate[name=netk]
+### Recht auf clear: policy /tools/system/configuration/candidate[name=netk]
+  Rotate: ok
+     netk: Ja | netk2: nein | xnetk: nein | fremd: nein | default: nein | Sitzung von V: nein | Statistik löschen: nein | Eintrag 20 ändern: Ja
+== e12 policy /tools
+### Recht auf clear: policy /tools
+  Rotate: ok
+     netk: Ja | netk2: Ja | xnetk: Ja | fremd: Ja | default: ? 'At line 1: Error in /system/configuration/candidate[name=default]: There is no configuration candidate with na' | Sitzung von V: Ja | Statistik löschen: ? '/interface[name=ethernet-1/1]: interface ethernet-1/1 statistics cleared ' | Eintrag 20 ändern: Ja
+== e12 rolle tools system configuration candidate netk
+### Recht auf clear: rolle tools system configuration candidate netk
+  Regel: ok
+  Regel der Rolle
+     netk: nein | netk2: nein | xnetk: nein | fremd: nein | default: nein | Sitzung von V: nein | Statistik löschen: nein | Eintrag 20 ändern: Ja
+== e12 rolle-allein tools system configuration candidate netk
+### Recht auf clear: rolle-allein tools system configuration candidate netk
+  use-exclusively false: ok
+  Regel: ok
+  Regel der Rolle
+     netk: nein | netk2: nein | xnetk: nein | fremd: nein | default: nein | Sitzung von V: nein | Statistik löschen: nein | Eintrag 20 ändern: Ja

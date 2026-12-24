@@ -114,9 +114,6 @@ print('  Policy', r, '| Bestand', acl())
 S = lambda n: f'{E}[sequence-id={n}]'
 
 
-def vcand(txt):
-    """V legt offene Aenderung im geteilten Entwurf ab (NETCONF, ohne Uebernahme)"""
-
 
 if STEP == '6':
     print('### 6 gNMI Set')

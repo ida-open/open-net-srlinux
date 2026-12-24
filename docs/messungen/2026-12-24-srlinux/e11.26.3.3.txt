@@ -1,0 +1,17 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### Gerät
+   -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- Hostname : c71b6c647099 Chassis Type : 7220 IXR-D3L Part Number : Sim Part No. Serial Number : Sim Serial No. System HW MAC Address: 24:F3:56:FF:00:00 OS : SR Linux Software Version : v26.3.3 Build N
+    type "7220 IXR-D3L" 
+  Vorgaben: ['max-candidates 10', 'idle-timeout 10080']
+### Zwei Filter an einem Subinterface
+  input: erster ok | zweiter At line 3: Error in /acl/interface[interface-id=ethernet-1/2.0]/input/acl-filter[name=n2][type=ipv4]: |     Exceeding maximum filters under a single subinterface on this platform. Maximum limit 1. | Error: Commit failed
+  output: erster At line 3: Error in /acl/interface[interface-id=ethernet-1/2.0]/input/acl-filter | zweiter At line 3: Error in /acl/interface[interface-id=ethernet-1/2.0]/input/acl-filter[name=n2][type=ipv4]: |     Exceeding maximum filters under a single subinterface on this platform. Maximum limit 1. | Error: Commit failed
+  weg ok
+### V beendet eine Sitzung von K
+  Sitzung 22 | V: At line 1: Error: No authorization to execute command: 'tools / system configuration session 22 clear'  | Sitzung danach 22
+### K löscht den ganzen Filter mit verborgenem Eintrag 10 und übernimmt selbst (NETCONF)
+  K sieht [20, 50, 53] | Gerät [10, 20, 50, 53]
+  Sperren ok ok | löschen ok | Commit von K ok | Gerät danach []
+  verwerfen ok | freigeben ok ok
+  Gerät am Ende []

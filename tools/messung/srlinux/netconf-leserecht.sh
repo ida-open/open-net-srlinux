@@ -1,9 +1,10 @@
 #!/bin/bash
 # netconf-leserecht.sh <version>  - Wegwerf-Container, Messung Leserecht ueber NETCONF und gNMI
-VER=$1; N=messung-srl-${VER//./-}; W=${MESSUNG_ARBEIT:-/arbeit}/$VER; mkdir -p $W; cd $W
+VER=$1; . ./bilder.sh; N=messung-nl-${VER//./-}; W=${MESSUNG_ARBEIT:-/arbeit}/nl-$VER; mkdir -p $W; cd $W
 docker ps -a --format '{{.Names}}' | grep -qx $N && { echo EXISTIERT; exit 1; }
+trap "docker stop -t 2 $N >/dev/null; rm -rf $W" EXIT
 [ -f id ] || ssh-keygen -q -t ecdsa -b 256 -N '' -C test -f id; K=$(cat id.pub)
-docker run -d --rm --privileged --memory 5g --cpus 4 --name $N --tmpfs /run ghcr.io/nokia/srlinux:$VER sudo bash -c /opt/srlinux/bin/sr_linux >/dev/null || exit 1
+docker run -d --rm --privileged --memory 5g --cpus 4 --name $N --tmpfs /run $BILD sudo bash -c /opt/srlinux/bin/sr_linux >/dev/null || exit 1
 for i in $(seq 1 45); do docker exec -u root $N sr_cli "info from running / acl" 2>/dev/null | grep -q acl-filter && break; sleep 2; done
 docker exec -u root $N sr_cli "show version" | grep -i 'software version'
 IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' $N)
@@ -11,7 +12,7 @@ cfg(){ printf 'enter candidate\n%s\ncommit now\n' "$1" | docker exec -u root -i 
 rpc(){ local u=$1; shift; { echo '<hello xmlns="urn:ietf:params:xml:ns:netconf:base:1.0"><capabilities><capability>urn:ietf:params:netconf:base:1.0</capability></capabilities></hello>]]>]]>'; sleep .5
  local n=1; for b in "$@"; do echo "<rpc message-id=\"$n\" xmlns=\"urn:ietf:params:xml:ns:netconf:base:1.0\">$b</rpc>]]>]]>"; n=$((n+1)); sleep .7; done; sleep 1; } |
  timeout 30 ssh -F /dev/null -i id -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=5 -o BatchMode=yes -s $u@$IP netconf 2>&1; }
-one(){ sed -n '/<rpc-reply/,$p' | tr '\n' ' ' | sed 's/]]>]]>/\n/g' | tr -s ' ' | sed 's/<rpc-reply[^>]*>//; s/<\/rpc-reply>//; s/<\([a-z-]*\)[^>]*>\([^<]*\)<\/\1>/\1=\2;/g; s/<[^>]*>//g' | tr -s ' ' | grep -v '^ *$' | cut -c1-${1:-500}; }
+one(){ sed -n '/<rpc-reply/,$p' | tr '\n' ' ' | sed 's/]]>]]>/\n/g' | tr -s ' ' | sed 's/<ok\/>/ok/g; s/<rpc-reply[^>]*message-id="\([0-9]*\)"[^>]*>/[\1] /; s/<\/rpc-reply>//; s/<\([a-z-]*\)[^>]*>\([^<]*\)<\/\1>/\1=\2;/g; s/<[^>]*>//g' | tr -s ' ' | grep -v '^ *$' | sed "s/\(password\|ssh-key\)=[^;]*/\1=<entfernt>/g" | cut -c1-${1:-500}; }
 A='xmlns="urn:nokia.com:srlinux:acl:acl"'; S='xmlns="urn:nokia.com:srlinux:general:system"'; NC='xmlns:nc="urn:ietf:params:xml:ns:netconf:base:1.0"'
 get(){ echo "<get-config><source><running/></source><filter type=\"subtree\">$1</filter></get-config>"; }
 L=$(get "<acl $A><acl-filter><name>t1</name><type>ipv4</type></acl-filter></acl>")
@@ -48,7 +49,7 @@ for u in full reader; do for c in "create 10 $T" "create 30 $T" "create 40 $T" "
 echo "reader ganzer Filter delete: $(rpc reader "<edit-config><target><candidate/></target><default-operation>none</default-operation><config><acl $A><acl-filter $NC nc:operation=\"delete\"><name>t1</name><type>ipv4</type></acl-filter></acl></config></edit-config>" '<validate><source><candidate/></source></validate>' '<discard-changes/>' | one 400 | tr '\n' '|')"
 echo "voll verwerfen: $(rpc full '<discard-changes/>' | one)"
 echo "## gNMI"; E='/acl/acl-filter[name=t1][type=ipv4]/entry'
-g(){ local u=$1 l=$2; shift 2; echo "$u $l: $(timeout 25 docker run --rm ghcr.io/openconfig/gnmic:latest -a $IP:57400 -u $u -p Reader-Test-1! --skip-verify --timeout 10s get "$@" 2>&1 | grep -v 'timestamp\|"time"\|"source"' | tr -s ' \n' ' ' | cut -c1-520)"; }
+g(){ local u=$1 l=$2; shift 2; echo "$u $l: $(timeout 25 docker run --rm $GNMIC -a $IP:57400 -u $u -p Reader-Test-1! --skip-verify --timeout 10s get "$@" 2>&1 | grep -v 'timestamp\|"time"\|"source"' | tr -s ' \n' ' ' | cut -c1-520)"; }
 for u in full reader; do
 g $u liste -e json_ietf --type config --path "$E"
 g $u einzeln10 -e json_ietf --type config --path "$E[sequence-id=10]"

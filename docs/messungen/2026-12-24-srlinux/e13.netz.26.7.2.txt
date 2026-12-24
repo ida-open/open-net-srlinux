@@ -1,0 +1,14 @@
+== e13 netz 0,20,100,300 3
+### Verbindung endet nach clear: Netz weg
+  nach 0 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 20 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 100 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 300 ms: Antwort bis dahin Cleared candidate | FREI nach 0s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 0 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 20 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 100 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 300 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 0 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 20 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 100 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']
+  nach 300 ms: Antwort bis dahin ohne Cleared | FREI nach 1s | Rest weg, fremder Entwurf True, Gerät sonst gleich True, nächstes discard ['Nothing to discard. Starting new transaction.']

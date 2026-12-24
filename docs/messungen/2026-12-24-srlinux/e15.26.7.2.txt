@@ -1,0 +1,36 @@
+== e15 
+### Schreibweisen
+  'tools system configuration candidate netk2 clear': gelöscht nichts | "At line 1: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  'tools system configuration candidate "netk2" clear': gelöscht nichts | "At line 1: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  "tools system configuration candidate 'netk2' clear": gelöscht nichts | "At line 1: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  '/ tools system configuration candidate netk2 clear': gelöscht nichts | "At line 1: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  '/tools system configuration candidate netk2 clear': gelöscht nichts | "At line 1: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  'tools system configuration candidate * clear': gelöscht nichts | 'At line 1: Error: Tools commands cannot include wildcards '
+  'tools system configuration candidate netk* clear': gelöscht nichts | 'At line 1: Error: Tools commands cannot include wildcards '
+  'tools system configuration candidate [ netk netk2 ] clear': gelöscht nichts | "At line 1: Parsing error: Unknown token 'netk'. Options are ['#', '>', '>>', 'clear', '|'] "
+  'tools system configuration candidate netk;tools system configuration candidate netk2 clear': gelöscht nichts | "At line 1: Parsing error: Unknown token 'system'. Options are ['#', '>', '>>', 'clear', '|'] "
+  'tools system configuration candidate netk\\2 clear': gelöscht nichts | 'At line 1: Error: Failed to parse value \'netk\\2\' for key \'name\' (node \'candidate\') - Invalid value "netk\\2": Must match the pattern \'[A-Za-z0-9!@#$%^&()|+=`~.,/_:;?-][A-Za-z0-9 !@#$%^&()|+=`~.,/_:;?-]*\' '
+  'tools system configuration candidate[name=netk2] clear': gelöscht nichts | "At line 1: Parsing error: Unknown token 'name=netk2'. Options are ['#', '>', '>>', 'clear', '|'] "
+  'tools system configuration\ncandidate netk2 clear': gelöscht nichts | "At line 1: Error: No authorization to execute command: 'tools / system configuration' "
+  'tools\nsystem configuration candidate netk2 clear': gelöscht nichts | 'usage: tools Execute a tools command Local commands: / Moves you up to the root acl Enter the acl context bfd Enter the bfd context interface The list of named interfaces on the device. network-instance oam Enclosing container for'
+  'tools system configuration candidate netk\n/ tools system configuration candidate netk2 clear': gelöscht nichts | 'At line 1: Error in /system/configuration/candidate[name=netk]: Single candidate action must be specified in the candidate tools command (not 0 actions) Error: Tools command failed '
+### Alias und Historie
+  Alias ohne Terminal: gelöscht nichts | "At line 2: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  Alias mit Platzhalter: gelöscht nichts | "At line 2: Error: No authorization to execute command: 'tools / system configuration candidate netk2 clear' "
+  Historie, basic: gelöscht nichts | '[\'abgewiesen\', \'abgewiesen\', "!! Parsing error: Unknown token \'!!\'. Options are ", \'abgewiesen\']'
+  Historie, Vorgabe: gelöscht nichts | '[\'abgewiesen\', \'abgewiesen\', "!! Parsing error: Unknown token \'!!\'. Options are ", \'abgewiesen\']'
+### Andere Zugänge
+  gNMI Set /tools/system/configuration/candidate[name=netk2]/clear: gelöscht nichts | "FEHLER PERMISSION_DENIED: Error in /system/configuration/candidate[name=netk2]/clear: No authorization to execute command: 'tools / system configuration candidate netk2 clear'"
+  gNMI Set /system/configuration/candidate[name=netk2]/clear: gelöscht nichts | "FEHLER INVALID_ARGUMENT: Path not valid - unknown element 'candidate'. Options are [pathz, role, max-checkpoints, max-candidates, idle-timeout, auto-checkpoint, auto-save, max-paths-per-subscription-request, strict-request-path-ve"
+  gNMI Set origin tools: gelöscht nichts | "FEHLER INVALID_ARGUMENT: Path not valid - unknown element 'candidate'. Options are [pathz, role, max-checkpoints, max-candidates, idle-timeout, auto-checkpoint, auto-save, max-paths-per-subscription-request, strict-request-path-ve"
+  NETCONF action: gelöscht nichts | 'FEHLER unknown-element: Error [InvalidArgument]: Unknown element '
+  JSON-RPC-Dienst an: ok
+  JSON-RPC cli: gelöscht nichts | 'AuthenticationFailed (status: 5)'
+  JSON-RPC cli, Alias: gelöscht nichts | 'AuthenticationFailed (status: 5)'
+  JSON-RPC set, tools: gelöscht nichts | 'AuthenticationFailed (status: 5)'
+  K erhält Dienst json-rpc: ok
+  JSON-RPC cli: gelöscht nichts | '{"error": {"code": -1, "message": "Error: Cli commands \'tools system configuration candidate netk2 clear\' failed with error 1: At line 1: Error: No authorization to execute command: \'tools / system configuration candidate netk2 cl'
+  JSON-RPC cli, Alias: gelöscht nichts | '{"error": {"code": -1, "message": "Error: Cli commands \'environment alias weg \\"tools system configuration candidate netk2 clear\\"\\nweg\' failed with error 1: At line 2: Error: No authorization to execute command: \'tools / system c'
+  JSON-RPC set, tools: gelöscht nichts | '{"error": {"code": -1, "message": "No authorization to execute command: \'tools / system configuration candidate netk2 clear\'"}, "id": 1, "jsonrpc": "2.0"}'
+### Gegenprobe: der eigene Name geht
+  netk: gelöscht ['netk'] | "/system/configuration/candidate[name=netk]: Cleared candidate 'netk' "

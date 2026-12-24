@@ -26,8 +26,9 @@
 # sie ist nur für eigene Entwicklungsrechner bestimmt.
 MESSUNG_BILD := open-net-srlinux-messung
 MESSUNG_ABLAGE := open-net-srlinux-messung
-MESSUNG_LAUF = docker run --rm --memory 1g -v /var/run/docker.sock:/var/run/docker.sock -v $(MESSUNG_ABLAGE):/arbeit $(MESSUNG_BILD)
+MESSUNG_LAUF = docker run --rm --memory 1g -e GRENZE=$(GRENZE) -v /var/run/docker.sock:/var/run/docker.sock -v $(MESSUNG_ABLAGE):/arbeit $(MESSUNG_BILD)
 VERSION ?= 26.7.2
+GRENZE ?= 1500
 
 .PHONY: messung-bild messung-start messung messung-ende
 messung-bild: ## Messumgebung für SR Linux bauen
@@ -36,10 +37,10 @@ messung-bild: ## Messumgebung für SR Linux bauen
 messung-start: messung-bild ## SR-Linux-Instanz starten (VERSION=26.7.2)
 	$(MESSUNG_LAUF) bash start.sh $(VERSION)
 
-messung: ## Messfall ausführen (VERSION=, FALL=, ARGS=)
+messung: ## Messfall ausführen, je Gerät einer zur Zeit (VERSION=, FALL=, ARGS=, GRENZE= Sekunden)
 	@test -n "$(FALL)" || { echo "FALL fehlt, siehe docs/messungen/"; exit 2; }
-	$(MESSUNG_LAUF) bash fall.sh $(VERSION) $(FALL) $(ARGS)
+	$(subst docker run,docker run --init --name messung-lauf-$(subst .,-,$(VERSION)),$(MESSUNG_LAUF)) bash fall.sh $(VERSION) $(FALL) $(ARGS)
 
 messung-ende: ## SR-Linux-Instanz und Ablage der Messung entfernen (VERSION=)
-	docker stop -t 2 messung-srl-$(subst .,-,$(VERSION))
+	-docker stop -t 2 messung-srl-$(subst .,-,$(VERSION))
 	$(MESSUNG_LAUF) rm -rf /arbeit/$(VERSION)

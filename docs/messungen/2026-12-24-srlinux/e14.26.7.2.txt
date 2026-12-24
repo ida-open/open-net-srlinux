@@ -1,0 +1,32 @@
+== e14 
+### Antworten auf commit
+  commit stay | gelungen | füllen []
+     b'All changes have been committed. Starting new transaction.\n\n--{ [FACTORY] + candidate private-exclusive netk }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert True, Entwürfe ['netk']
+  commit stay | nichts zu übernehmen | füllen []
+     b'Nothing to commit. Starting new transaction.\n\n--{ [FACTORY] + candidate private-exclusive netk }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert False, Entwürfe ['netk']
+  commit stay | abgewiesen, Filter fehlt | füllen []
+     b'Error in /acl/interface[interface-id=ethernet-1/2.0]/input/acl-filter[name=gibtsnicht][type=ipv4]/type:\n    Leafref destination \'.acl.acl-filter{.name=="gibtsnicht"&&.type=="ipv4"}\' does not exist\nError: Commit failed\n\n--{ [FACTORY] +* candidate private-exclusive netk }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert False, Entwürfe ['netk']
+  commit stay | Schreibrecht nach dem Füllen entzogen | füllen []
+     b'All changes have been committed. Starting new transaction.\n\n--{ [FACTORY] + candidate private-exclusive netk }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert True, Entwürfe ['netk']
+  commit stay | Leserecht nach dem Füllen entzogen | füllen []
+     b'All changes have been committed. Starting new transaction.\n\n--{ [FACTORY] + candidate private-exclusive netk }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert True, Entwürfe ['netk']
+  commit now | gelungen | füllen []
+     b'All changes have been committed. Leaving candidate mode.\n\n--{ [FACTORY] + running }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert True, Entwürfe []
+  commit now | nichts zu übernehmen | füllen []
+     b'Nothing to commit. Leaving candidate mode.\n\n--{ [FACTORY] + running }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert False, Entwürfe []
+  commit now | abgewiesen, Filter fehlt | füllen []
+     b'Error in /acl/interface[interface-id=ethernet-1/2.0]/input/acl-filter[name=gibtsnicht][type=ipv4]/type:\n    Leafref destination \'.acl.acl-filter{.name=="gibtsnicht"&&.type=="ipv4"}\' does not exist\nError: Commit failed\n\n--{ [FACTORY] +* candidate private-exclusive netk }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert False, Entwürfe ['netk']
+  commit now | Schreibrecht nach dem Füllen entzogen | füllen []
+     b'All changes have been committed. Leaving candidate mode.\n\n--{ [FACTORY] + running }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert True, Entwürfe []
+  commit now | Leserecht nach dem Füllen entzogen | füllen []
+     b'All changes have been committed. Leaving candidate mode.\n\n--{ [FACTORY] + running }--[  ]--\nA:k@160e8ca35068# '
+     Sitzung lebt True, Gerät geändert True, Entwürfe []

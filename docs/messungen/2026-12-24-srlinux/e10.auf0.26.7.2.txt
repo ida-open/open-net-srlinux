@@ -1,0 +1,6 @@
+== e10 10 0 3
+### SSH-Wert 10 -> 0: 3 Runden, Zeiten in s, gerechnet ab der Anzeige des neuen Werts über gNMI 
+  Verbindungen 72 | angenommen 69 | abgewiesen, Beginn: [0.04, 0.15, 0.19]
+  nach der Anzeige begonnen und angenommen: 41 | davon mit altem Wert: [] | frühester Beginn 0.34
+  vor der Anzeige begonnen, mit neuem Wert: []
+  letzter Beginn mit altem Wert -0.11 | Dauer der Anmeldung 0.42 bis 0.87

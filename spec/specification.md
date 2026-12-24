@@ -66,14 +66,14 @@ Noch keine Festlegungen.
 
 | ID | System | Version | Vertrag |
 |---|---|---|---|
-| `SPEC-001` | SR Linux | gemessen: 26.3.3 und 26.7.2, je als Container mit der Plattform 7220 IXR-D3L | Gerätemodelle der Version; gemessenes Verhalten unten |
+| `SPEC-001` | SR Linux | gemessen: 26.7.2 und 26.3.3, je als Container mit der Plattform 7220 IXR-D3L; unterstützt ab 26.7.3 (LH-RB-03) | Gerätemodelle der Version; gemessenes Verhalten unten |
 | `SPEC-002` | gNMI, gNSI Pathz, gNSI Authz | `openconfig/gnmi` und `openconfig/gnsi`, Commits im Dockerfile der Messumgebung `tools/messung/srlinux/` | Protokolldateien dieser Repositories |
 
 **Gemessenes Geräteverhalten.** Die folgenden Aussagen beschreiben, was das Gerät tut, nicht was der Adapter tun soll.
 Welche Änderungen er schreiben darf, regelt LH-RB-06. Soweit nichts anderes dabeisteht, verhalten sich beide Versionen
 gleich. Verfahren, Rohausgaben und Grenzen hält der Messbericht vom 2026-12-24 fest. Nicht gemessen sind echte Hardware,
-andere Plattformen und Konten über RADIUS oder TACACS. Für jede weitere Version und Plattform wird das Verhalten neu gemessen,
-bevor der Adapter sich darauf stützt.
+andere Plattformen und Konten über RADIUS oder TACACS. Für jede weitere Version und Plattform wird das Verhalten neu
+gemessen, bevor der Adapter sich darauf stützt, auch für 26.7.3 als älteste unterstützte Version.
 
 Im Folgenden ist *Regel der Rolle* ein Eintrag unter `system configuration role`, *Policy* die aktive Policy von gNSI
 Pathz und *Entwurf* ein Eintrag unter `system configuration candidate`.
@@ -82,11 +82,11 @@ Pathz und *Entwurf* ein Eintrag unter `system configuration candidate`.
 
 | ID | Gerät tut |
 |---|---|
-| `SPEC-003` | Was eine Regel der Rolle verbietet, fehlt in Listen über gNMI und NETCONF ohne Fehler und ohne Hinweis, ebenso ein einzelnes Feld. Einzeln gelesen liefert NETCONF nichts wie bei einem fehlenden Eintrag, gNMI mit `type config` ein leeres Objekt. Über NETCONF lassen sich auch die Regeln der eigenen Rolle so verbergen. |
-| `SPEC-004` | Ist `use-exclusively` wahr und eine Policy aktiv, gilt für gNMI, NETCONF und CLI allein die Policy; die Regeln der Rolle wirken nicht. Ist der Wert falsch oder keine Policy aktiv, wirken die Regeln der Rolle. Ab Werk ist der Wert wahr; nicht gesetzt erscheint er mit `type all`, mit `type config` bleibt die Antwort leer. |
+| `SPEC-003` | Was eine Regel der Rolle verbietet, fehlt in Listen über gNMI und NETCONF ohne Fehler und ohne Hinweis, ebenso ein einzelnes Feld. Einzeln gelesen liefert NETCONF nichts wie bei einem fehlenden Eintrag, gNMI mit `type config` ein leeres Objekt. Über NETCONF lassen sich auch die Regeln der eigenen Rolle so verbergen. Hat das Konto zusätzlich `superuser true`, gilt das über NETCONF bei 26.3.3 ebenso, bei 26.7.2 sieht es alles. |
+| `SPEC-004` | Ist `use-exclusively` wahr und eine Policy aktiv, gilt für gNMI, NETCONF und CLI allein die Policy; die Regeln der Rolle wirken nicht. Ist der Wert falsch, wirken Policy und Regeln der Rolle zugleich: Erlaubt ist nur, was beide erlauben. Ist keine Policy aktiv, wirken allein die Regeln der Rolle. Ab Werk ist der Wert wahr; nicht gesetzt erscheint er mit `type all`, mit `type config` bleibt die Antwort leer. |
 | `SPEC-005` | `Pathz.Get` liefert die aktive Policy vollständig oder einen Fehler. Regeln der Rolle und der Policy kürzen die Antwort nicht. Ohne den Dienst `gnsi` in der Rolle antwortet das Gerät mit `PERMISSION_DENIED`. |
-| `SPEC-006` | Wurde die Policy vor und nach einem Lesen über gNMI mit demselben, erlaubenden Stand gelesen, fehlte in rund 1300 Läufen je Art des Wechsels und Version kein Eintrag, während Policy oder `use-exclusively` ständig wechselten. |
-| `SPEC-007` | Ohne eigene Policy von gNSI Authz darf jedes Konto mit dem Dienst `gnsi` die Pathz-Policy selbst ersetzen. |
+| `SPEC-006` | Wurden die Policy und `use-exclusively` vor und nach einem Lesen über gNMI gleich gelesen, die Policy erlaubend und der Wert ausdrücklich wahr, fehlte kein Eintrag, während Policy oder `use-exclusively` ständig wechselten. So belegt waren je Art des Wechsels und Version 503 bis 888 von rund 1300 Läufen. |
+| `SPEC-007` | Ohne eigene Policy von gNSI Authz konnte ein Konto mit dem Dienst `gnsi` und Schreibrecht der Rolle auf `/` die Pathz-Policy selbst ersetzen. |
 | `SPEC-008` | Eine Regel der Policy zum Schreiben erlaubt auch das Lesen. Stehen für denselben Pfad eine Regel zum Lesen und eine zum Schreiben, ist Schreiben nicht erlaubt. |
 
 **Schreiben über NETCONF und gNMI**
@@ -94,8 +94,8 @@ Pathz und *Entwurf* ein Eintrag unter `system configuration candidate`.
 | ID | Gerät tut |
 |---|---|
 | `SPEC-009` | Über NETCONF füllen alle Konten denselben Entwurf. Sind Entwurf und laufende Konfiguration gesperrt, weist das Gerät fremdes Schreiben ab; ein Ersetzen oder Entfernen der Policy gelingt trotzdem. |
-| `SPEC-010` | Verliert das Konto unter diesen Sperren das Recht an einem Eintrag seines Entwurfs, scheitert das Verwerfen. Der Entwurf überlebt Freigabe der Sperren und Trennung, und der nächste Commit eines beliebigen Kontos macht ihn wirksam. |
-| `SPEC-011` | Das Löschen eines ganzen Filters mit einem verborgenen Eintrag nimmt NETCONF ohne Fehler an; der Commit entfernt auch den verborgenen Eintrag. Scheitert das Verwerfen, gilt `SPEC-010`. |
+| `SPEC-010` | Verliert das Konto unter diesen Sperren das Recht an einem Eintrag seines Entwurfs, scheitert das Verwerfen; ein eigener Commit gelingt weiter und wirkt. Der Entwurf überlebt Freigabe der Sperren und Trennung, und der nächste NETCONF-Commit eines anderen Kontos macht ihn wirksam. |
+| `SPEC-011` | Das Löschen eines ganzen Filters mit einem verborgenen Eintrag nimmt NETCONF ohne Fehler an; der Commit, auch der eigene, entfernt auch den verborgenen Eintrag. Scheitert das Verwerfen, gilt `SPEC-010`. |
 | `SPEC-012` | Ein Set über gNMI wirkt ganz oder gar nicht und übernimmt keine offenen Änderungen anderer. Bricht die Verbindung während des Sets ab, kann es gewirkt haben oder nicht. |
 | `SPEC-013` | Ein Set, das einen Filter löscht, den ein anderes Interface noch verwendet, weist das Gerät ganz ab, auch wenn diese Verwendung vor dem Konto verborgen ist. |
 | `SPEC-014` | Auf der gemessenen Plattform trägt ein Subinterface je Richtung höchstens einen IPv4-Filter; einen zweiten weist das Gerät ab. Laut Gerätemodell gilt das für 7220 und 7250 IXR. |
@@ -117,14 +117,20 @@ Pathz und *Entwurf* ein Eintrag unter `system configuration candidate`.
 
 | ID | Gerät tut |
 |---|---|
-| `SPEC-023` | Reißt das Netz ab oder steht der Prozess des Clients, bleibt die exklusive Sperre bestehen und hält jedes Schreiben auf, auch über gNMI. Mit den Werkseinstellungen war sie ohne Terminal nach 18 Minuten noch da. |
+| `SPEC-023` | Reißt das Netz ab oder steht der Prozess des Clients, bleibt die exklusive Sperre bestehen und hält jedes Schreiben auf, auch über gNMI. Mit den Werkseinstellungen war sie nach einem Netzabbruch ohne Terminal nach 18 Minuten noch da, mit Terminal endete sie nach 894 s. |
 | `SPEC-024` | Mit `system ssh-server <Name> timeout` endet die Sperre in beiden Fällen von selbst, nach etwa dem Vierfachen des Werts: 39 bis 40 s bei 10 s, 241 s bei 60 s. Ab Werk ist der Wert 0 und damit aus. Bei stehender Verbindung wirkt er nicht. |
-| `SPEC-025` | Für eine Verbindung gilt der Wert bei ihrem Aufbau; eine spätere Änderung wirkt auf sie nicht. Verbindungen, die begannen, nachdem gNMI den neuen Wert zeigte, hatten nie den alten. Bis etwa zwei Sekunden nach einer Änderung weist das Gerät neue Verbindungen ab. |
-| `SPEC-026` | `tools system configuration session <Kennung> clear` beendet eine fremde Sitzung und gibt die Sperre sofort frei. Der Befehl braucht ein eigenes Recht. |
+| `SPEC-025` | Für eine Verbindung gilt der Wert bei ihrem Aufbau; eine spätere Änderung wirkt auf sie nicht. Beim Wechsel von 0 auf 10 und zurück hatte keine der 81 angenommenen Verbindungen den alten Wert, die nach der Anzeige des neuen über gNMI begannen (26.7.2, Beginn 0,3 bis rund 4 s danach). Abgewiesen wurden nur Verbindungen, die in den ersten 0,35 s nach der Anzeige begannen. |
+| `SPEC-026` | `tools system configuration session <Kennung> clear` beendet eine fremde Sitzung und gibt die Sperre sofort frei. Ein Konto mit Schreibrecht der Policy auf `/system`, aber nicht auf `/tools`, wird abgewiesen. |
 | `SPEC-027` | `system configuration idle-timeout` löscht einen Entwurf, den niemand offen hat und den niemand mehr öffnet, auch wenn das Konto einen Teil davon nicht lesen darf. Ab Werk sind es 10080 Minuten. Gemessen: weg nach 102 bis 109 s bei 1 Minute, nach 622 und 628 s bei 10 Minuten. Am Gerät ändert das Löschen nichts. Ein Entwurf in offener Sitzung blieb bei 1 Minute über 150 s erhalten. |
 | `SPEC-028` | Ein neuer Wert für `idle-timeout` gilt auch für einen Rest, der schon liegt. Liegt er bereits länger als der neue Wert, ist er nach höchstens 3 s weg. |
 | `SPEC-029` | Öffnet das Konto den Entwurf, beginnt die Frist neu, auch wenn das Verwerfen abgewiesen wird. Bei 1 Minute Frist und einem Versuch alle 20 s lag der Rest nach 5 Minuten noch; ohne weitere Versuche war er nach 62 bis 104 s weg. |
 | `SPEC-030` | `tools system configuration candidate <Name> clear` entfernt genau diesen Entwurf, ohne ihn zu übernehmen; andere Entwürfe bleiben. Ist er in einer Sitzung offen, endet auch sie. Der Befehl braucht ein eigenes Recht. |
+| `SPEC-031` | Eine Regel der Policy zum Schreiben auf `/tools/system/configuration/candidate[name=<Name>]` erlaubt dem Konto `clear` allein für den Entwurf dieses Namens (26.7.2). Abgewiesen wurden Namen mit gleichem Anfang oder Ende, `default`, ein fremder Entwurf, das Beenden einer fremden Sitzung und ein anderer `tools`-Befehl. Andere Schreibweisen, Platzhalter, Alias, Befehlshistorie, gNMI, NETCONF und JSON-RPC umgingen das nicht. Listen erlaubter oder verbotener CLI-Befehle braucht das Recht nicht. Eine Regel der Rolle auf denselben Befehl gab das Recht nicht. |
+| `SPEC-032` | `clear` für den eigenen Namen lässt sich in der Sitzung senden, die den Entwurf exklusiv hält, auch nach abgewiesenem `discard stay` (26.7.2). Die Antwort nennt `Cleared session '<Kennung>'` und `Cleared candidate '<Name>'`. Danach sind Rest, Sitzung und Sperre weg; der Prompt zeigt trotzdem weiter den Entwurf an. Wirksamer Stand, fremde Entwürfe und fremde Sitzungen blieben unverändert. Gemessen für neue, geänderte und gelöschte Einträge, ganz und teilweise verborgen, über Policy und Rolle, und für entzogenes Schreibrecht. |
+| `SPEC-033` | In denselben Fällen erschien beim Öffnen stets die Rückfrage nach `SPEC-022` und nie `Nothing to discard`. |
+| `SPEC-034` | Antworten auf `commit stay` (26.7.2): `All changes have been committed. Starting new transaction.`, bei leerem Entwurf `Nothing to commit. Starting new transaction.`; bei `commit now` endet beides mit `Leaving candidate mode.` Eine Ablehnung endet mit `Error: Commit failed`; Sitzung und Entwurf bleiben. |
+| `SPEC-035` | Wird dem Konto nach dem Füllen das Lese- oder Schreibrecht an einem Eintrag entzogen, gelingt sein `commit` trotzdem und wirkt (26.7.2). |
+| `SPEC-036` | Endet die Verbindung kurz nach dem Senden von `clear`, ist der Rest weg oder liegt noch (26.7.2). War die Antwort mit `Cleared candidate` angekommen, war er immer weg. Sperre und Sitzung endeten in jedem Fall binnen weniger Sekunden, auch bei Netzabbruch; fremde Entwürfe und der wirksame Stand blieben unverändert. Lag der Rest noch, wies das Gerät das nächste `discard stay` erneut ab. |
 
 ## 7. Festlegungen der Harness-Werkzeuge
 
