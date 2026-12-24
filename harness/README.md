@@ -78,6 +78,10 @@ Diese Datei dupliziert sie nicht.
 | `make <mover>` | bewegt <…>, prüft nichts | kein Gate |
 | `make <messung>` | misst <…> gegen <Schwelle> | kein Gate, ADR-<NNNN> |
 | `make <vorschau>` | sagt, was <schreibender Lauf> täte; Ausgänge und Sperren in der verlinkten Datei | kein Gate |
+| `make messung-bild` | baut die Messumgebung für SR Linux aus `tools/messung/srlinux/` | kein Gate |
+| `make messung-start` | startet eine SR-Linux-Instanz als Wegwerf-Container (`VERSION=`) | kein Gate |
+| `make messung` | führt einen Messfall aus (`VERSION=`, `FALL=`, `ARGS=`); Fälle stehen in [`docs/messungen/`](../docs/messungen/2026-12-24-srlinux.md) | kein Gate |
+| `make messung-ende` | entfernt Instanz und Ablage der Messung (`VERSION=`) | kein Gate |
 
 **Aktueller Lauf-Status:** CI-Badge bzw. lokal `make help` / `make gates`.
 **Rote Gates:** Begründung im verlinkten `CO-<NNN>` (siehe Bindung-Spalte), Modul 7.

@@ -20,3 +20,26 @@
 #
 # Eine Vorgabe fuer einen Marker der Fragmente (dort mit ?= belegt) steht hier
 # mit einfachem = und gewinnt, weil diese Datei nach den Fragmenten gelesen wird.
+
+# Messung am Gerät: SR Linux als Wegwerf-Container, Skripte in tools/messung/srlinux. Kein Gate.
+# Die Messumgebung steuert Docker über den Socket des Rechners und hat damit dessen Docker-Rechte;
+# sie ist nur für eigene Entwicklungsrechner bestimmt.
+MESSUNG_BILD := open-net-srlinux-messung
+MESSUNG_ABLAGE := open-net-srlinux-messung
+MESSUNG_LAUF = docker run --rm --memory 1g -v /var/run/docker.sock:/var/run/docker.sock -v $(MESSUNG_ABLAGE):/arbeit $(MESSUNG_BILD)
+VERSION ?= 26.7.2
+
+.PHONY: messung-bild messung-start messung messung-ende
+messung-bild: ## Messumgebung für SR Linux bauen
+	docker build -q -t $(MESSUNG_BILD) tools/messung/srlinux
+
+messung-start: messung-bild ## SR-Linux-Instanz starten (VERSION=26.7.2)
+	$(MESSUNG_LAUF) bash start.sh $(VERSION)
+
+messung: ## Messfall ausführen (VERSION=, FALL=, ARGS=)
+	@test -n "$(FALL)" || { echo "FALL fehlt, siehe docs/messungen/"; exit 2; }
+	$(MESSUNG_LAUF) bash fall.sh $(VERSION) $(FALL) $(ARGS)
+
+messung-ende: ## SR-Linux-Instanz und Ablage der Messung entfernen (VERSION=)
+	docker stop -t 2 messung-srl-$(subst .,-,$(VERSION))
+	$(MESSUNG_LAUF) rm -rf /arbeit/$(VERSION)
