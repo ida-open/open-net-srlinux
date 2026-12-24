@@ -31,8 +31,8 @@ Der Adapter adressiert SR Linux **als Netzwerk-Zielsystem** über dessen gNMI-Sc
 Traffic-Filter-Regeln) samt ihrer Anwendungsorte im freigegebenen Verwaltungsbereich. Routing,
 NAT, Load Balancing und allgemeine Geräteverwaltung sind nicht Gegenstand.
 
-Voraussetzung für jeden Einsatz ist ein belegtes Leserecht (LH-RB-05). Für SR Linux ist dafür kein Weg
-bekannt; bis dahin wird der Adapter für kein Ziel freigegeben.
+Voraussetzung für jeden Einsatz ist ein belegtes Leserecht (LH-RB-05). Bis dafür ein Weg nachgewiesen ist,
+wird der Adapter für kein SR-Linux-Ziel freigegeben.
 
 Bezugsgrundlage: <https://github.com/ida-open/open-net> (LH-FA-06, LH-FA-07, LH-FA-08, LH-FA-09,
 LH-FA-13 des Open-Net-Lastenhefts; die Port-Verträge der BLF-Provisionierung). 
@@ -207,7 +207,7 @@ einen nachweislich isolierten Verwaltungsbereich.
 
 ### LH-FA-09 — Bestandsaufnahme und Drift
 
-**Beschreibung:** Der lesbare Regelbestand im zugesagten Umfang wird vollständig und ohne
+**Beschreibung:** Der Regelbestand im zugesagten Umfang wird vollständig, mit belegtem Leserecht (LH-RB-05) und ohne
 Schreibzugriff erfasst; Abweichungen und verwaiste Regeln werden erkannt, fremde Regeln gemeldet
 (LH-FA-08 und LH-FA-09 des Open-Net-Lastenhefts).
 
@@ -357,26 +357,42 @@ Rechten und überlappenden Bindungen.
 
 ### LH-RB-05 — Belegtes Leserecht als Einsatzvoraussetzung
 
-**Anforderung:** Der Adapter wird an einem Ziel nur eingesetzt, wenn er bei jedem Lesen belegen kann, dass
-seine technische Identität alles lesen darf, wovon das Ergebnis abhängt. Das gilt für den ganzen
-Verwaltungsbereich, auch für fremde Regeln darin, und für die Zuordnung der Filter zu Interfaces und
-Subinterfaces, auch außerhalb davon. „Eingesetzt“ umfasst jeden Auftrag: Anlage, Änderung, Entzug und
-Bestandsaufnahme.
+**Anforderung:** Der Adapter wird für ein Ziel nur freigegeben, wenn nachgewiesen ist, dass er bei jedem Lesen
+erkennt, ob seine technische Identität alles lesen darf, wovon das Ergebnis abhängt. Ohne diese Freigabe führt
+er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine Umgebungsabfrage.
 
-- **Ohne Beleg:** Was der Adapter nicht belegt lesen kann, meldet er als nicht lesbar, nie als fehlend oder
-  entfernt, und einen Bestand nie als vollständig.
-- **Kein Ersatz:** Ein Konto mit Superuser-Rechten, die Sicht auf die Regeln der eigenen Rolle und eine
-  Bestätigung des Betreibers ersetzen den Beleg nicht.
-- **Leserecht und minimale Rechte:** Das volle Leserecht in diesem Umfang gehört zu den Rechten nach
-  LH-RB-04. Es erweitert das Schreibrecht nicht.
-- **Grenze:** Für SR Linux ist kein Weg bekannt, der den Beleg trägt. An SR Linux 26.3.3 (Container) fehlen
-  verbotene Einträge in Listen und verbotene Felder über gNMI und über NETCONF ohne Fehler und ohne Hinweis,
-  und eine Rolle kann auch ihre eigenen Regeln verbergen. Solange kein Weg nachgewiesen ist, wird der
-  Adapter für kein SR-Linux-Ziel freigegeben. Ausgenommen sind Testinstanzen nach LH-QA-05.
+- **Umfang:** Das Leserecht umfasst den ganzen Verwaltungsbereich, auch fremde Regeln darin, und die Zuordnung
+  der Filter zu jedem Anwendungsort nach LH-FA-07, auch außerhalb des Verwaltungsbereichs. Für die
+  Umgebungsabfrage und ihre eigene Identität umfasst es alles, woraus ihre Werte entstehen.
+- **Beleg:** Was als Beleg genügt, bestimmt der Vertrag der BLF-Provisionierung („Belegtes Leserecht“). Der
+  Beleg gilt nur für das Lesen, zu dem er gehört. Ein Konto mit Superuser-Rechten, die Sicht auf die Regeln der
+  eigenen Rolle und eine Bestätigung des Betreibers genügen an SR Linux nicht.
+- **Fehlt der Beleg bei einem Lesen:** Der Adapter meldet das Betroffene als nicht lesbar, nie als fehlend oder
+  entfernt, einen Bestand nie als vollständig und die Umgebung nie mit Werten. Er legt nichts an und ändert
+  nichts. Ein gezieltes Entfernen eigener Einträge sendet er nur, soweit der Vertrag das verlangt, und meldet es
+  nie als erfolgreich.
+- **Verborgene fremde Einträge:** Der Adapter löscht oder ersetzt nie einen ganzen Filter, sondern nur eigene
+  Einträge, auch mit Beleg.
+- **Leserecht und minimale Rechte:** Das Leserecht in diesem Umfang gehört zu den Rechten nach LH-RB-04. Es
+  erweitert das Schreibrecht nicht.
+- **Testinstanzen:** Die Instanz nach LH-QA-05 braucht keine Freigabe. Sie trägt nur synthetische Konfiguration
+  und gehört zu keiner Open-NET-Installation. Der Adapter verhält sich dort wie an jedem anderen Ziel; einen
+  Schalter, der die Prüfung des Belegs abstellt, gibt es nicht. LH-QA-05 ist deshalb erst erfüllbar, wenn ein
+  Weg zum Beleg besteht.
+- **Grenze:** Für SR Linux ist kein Weg nachgewiesen. An SR Linux 26.3.3 (Container) fehlen verbotene Einträge in
+  Listen und verbotene Felder über gNMI und über NETCONF ohne Fehler und ohne Hinweis. Über NETCONF ist außerdem
+  gemessen, dass eine Regel der Rolle auch die Regeln dieser Rolle verbirgt. Bis ein Weg nachgewiesen ist, wird
+  der Adapter für kein SR-Linux-Ziel freigegeben.
 
-**Nachweis:** Der Vertragsfall `PTC-CT-36` der BLF-Provisionierung ist für jede Ressourcenklasse, die
-verwendete Konfiguration und jede unterstützte SR-Linux-Version bestanden, mit einer Identität, der
-Einträge, Felder, ganze Filter und die Regeln der eigenen Rolle verborgen sind.
+**Nachweis:** Je Adapterversion, unterstützter SR-Linux-Version und verwendeter Konfiguration sind bestanden:
+
+- der Vertragsfall `PTC-CT-36` der BLF-Provisionierung für jede Ressourcenklasse, auch eine nur gelesene;
+- ein Test, bei dem der Identität vor einer Anlage die Zuordnung des Filters zu einem Anwendungsort außerhalb des
+  Verwaltungsbereichs verborgen ist: Der Adapter weist die Anlage ohne Schreiben ab;
+- ein Test, bei dem der Identität der Umgebungsabfrage ein Wert verborgen ist: Sie meldet die Umgebung als nicht
+  lesbar.
+
+In jedem dieser Fälle sind der Identität in einem weiteren Lauf auch die Regeln der eigenen Rolle verborgen.
 
 ## 5. Globale Out-of-Scope-Punkte
 
