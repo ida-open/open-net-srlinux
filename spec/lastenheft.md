@@ -349,7 +349,7 @@ Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext 
 ### LH-RB-04 — Rechte im Ziel
 
 **Anforderung:** Die technische Identität erhält nur minimal privilegierte Rechte für den
-Verwaltungsbereich; die Positivliste für Regeln, Anwendungsorte und Aktionen ist Bestandteil der
+Verwaltungsbereich, dazu das Leserecht nach LH-RB-05; die Positivliste für Regeln, Anwendungsorte und Aktionen ist Bestandteil der
 Zielbindung; überlappende unkoordinierte Schreibbereiche werden nicht freigegeben.
 
 **Nachweis:** Prüfung der erteilten Rechte gegen die Positivliste; Negativtest mit überhöhten
@@ -371,8 +371,12 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
   entfernt, einen Bestand nie als vollständig und die Umgebung nie mit Werten. Er legt nichts an und ändert
   nichts. Ein gezieltes Entfernen eigener Einträge sendet er nur, soweit der Vertrag das verlangt, und meldet es
   nie als erfolgreich.
+- **Fehlt er nur für nicht deklarierte Inhalte:** Betrifft das fehlende Leserecht allein Inhalte, die die
+  Ressourcenklasse nicht deklariert, bleibt das Ergebnis des Lesens bestehen, und Aufträge laufen, auch ein
+  Entzug. Der Adapter meldet solche Inhalte als vorhanden, wenn er sie kennt, sonst als ungeklärt, nie als
+  nicht vorhanden.
 - **Verborgene fremde Einträge:** Der Adapter löscht oder ersetzt nie einen ganzen Filter, sondern nur eigene
-  Einträge, auch mit Beleg.
+  Einträge und eigene Zuordnungen zu Anwendungsorten, auch mit Beleg.
 - **Leserecht und minimale Rechte:** Das Leserecht in diesem Umfang gehört zu den Rechten nach LH-RB-04. Es
   erweitert das Schreibrecht nicht.
 - **Testinstanzen:** Die Instanz nach LH-QA-05 braucht keine Freigabe. Sie trägt nur synthetische Konfiguration
@@ -393,6 +397,9 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
   lesbar.
 
 In jedem dieser Fälle sind der Identität in einem weiteren Lauf auch die Regeln der eigenen Rolle verborgen.
+
+Den Vertragsfall verlangt die BLF-Provisionierung; ob auch die beiden Tests bestanden sind, prüft, wer den
+Adapter einbindet.
 
 ## 5. Globale Out-of-Scope-Punkte
 
