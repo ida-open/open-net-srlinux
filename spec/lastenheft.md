@@ -33,7 +33,7 @@ NAT, Load Balancing und allgemeine Geräteverwaltung sind nicht Gegenstand.
 
 Voraussetzung für jeden Einsatz ist ein belegtes Leserecht (LH-RB-05). Bis dafür ein Weg nachgewiesen ist,
 wird der Adapter für kein SR-Linux-Ziel freigegeben. Welche Änderungen er schreiben darf, regelt LH-RB-06; bis zu einer
-weiteren Freigabe ist das allein der Entzug.
+weiteren Zulassung ist das allein der Entzug einzelner eigener Einträge.
 
 Bezugsgrundlage: <https://github.com/ida-open/open-net> (LH-FA-06, LH-FA-07, LH-FA-08, LH-FA-09,
 LH-FA-13 des Open-Net-Lastenhefts; die Port-Verträge der BLF-Provisionierung). 
@@ -228,7 +228,8 @@ außerhalb des Regelumfangs.
 
 **Beschreibung:** Jeder Schreibschritt respektiert die Freigabe und Sperren der ApplySession. Der
 Adapter nutzt die Candidate-Konfiguration und den Commit-Mechanismus von SR Linux als
-Transaktionsklammer; der Commit gilt erst mit gelesenem Zielzustand als erfolgreich.
+Transaktionsklammer; über gNMI ist das ein einzelnes Set, das ganz oder gar nicht wirkt. Der Commit gilt erst mit
+gelesenem Zielzustand als erfolgreich.
 
 **Akzeptanzkriterien:**
 
@@ -344,8 +345,11 @@ Gerätezugangsdaten, Candidate-Konflikten, Fremdbestand und Drift durch externe 
 
 **Anforderung:** SR-Linux-gNMI-Schnittstelle (JSON-IETF, Candidate-Konfiguration, Commit) als
 Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository.
+Unterstützt werden nur SR-Linux-Versionen ab 26.7.3. Nennt das Gerät eine ältere oder keine lesbare Version, führt der
+Adapter dort keinen Auftrag aus.
 
-**Nachweis:** API-Vertrag und unterstützte SR-Linux-Version vor Freigabe bestätigen.
+**Nachweis:** API-Vertrag und unterstützte SR-Linux-Version vor Freigabe bestätigen; Negativtest mit einer älteren und
+einer nicht lesbaren Version.
 
 ### LH-RB-04 — Rechte im Ziel
 
@@ -386,7 +390,7 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
 - **Testinstanzen:** Die Instanz nach LH-QA-05 braucht keine Freigabe. Sie trägt nur synthetische Konfiguration
   und gehört zu keiner Open-NET-Installation. Der Adapter verhält sich dort wie an jedem anderen Ziel; einen
   Schalter, der die Prüfung des Belegs abstellt, gibt es nicht. LH-QA-05 ist deshalb erst erfüllbar, wenn ein
-  Weg zum Beleg besteht.
+  Weg zum Beleg besteht, für die Anlage außerdem ein Weg nach LH-RB-06.
 - **Grenze:** Für SR Linux ist kein Weg nachgewiesen. An SR Linux 26.3.3 und 26.7.2 (Container) fehlen verbotene
   Einträge in Listen und verbotene Felder über gNMI und über NETCONF ohne Fehler und ohne Hinweis. Über NETCONF
   verbirgt eine Regel der Rolle auch die Regeln dieser Rolle. Kandidat für den Beleg ist gNSI Pathz: Beide Versionen
@@ -398,7 +402,8 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
 
 - der Vertragsfall `PTC-CT-36` der BLF-Provisionierung für jede Ressourcenklasse, auch eine nur gelesene;
 - ein Test, bei dem der Identität vor einer Anlage die Zuordnung des Filters zu einem Anwendungsort außerhalb des
-  Verwaltungsbereichs verborgen ist: Der Adapter weist die Anlage ohne Schreiben ab;
+  Verwaltungsbereichs verborgen ist: Der Adapter weist die Anlage ohne Schreiben ab, und zwar wegen des fehlenden
+  Belegs. Solange LH-RB-06 keine Anlage zulässt, läuft der Test mit der Adapterversion für die Vertragsfälle;
 - ein Test, bei dem der Identität der Umgebungsabfrage ein Wert verborgen ist: Sie meldet die Umgebung als nicht
   lesbar.
 
@@ -409,22 +414,29 @@ Adapter einbindet.
 
 ### LH-RB-06 — Zugelassene Schreibwege
 
-**Anforderung:** Der Adapter schreibt an SR Linux nur auf Wegen, die für diese Art von Einträgen freigegeben sind.
-Freigegeben ist allein der Entzug einzelner eigener Einträge über gNMI. LH-RB-05 gilt daneben unverändert.
+**Anforderung:** Der Adapter schreibt an SR Linux nur auf zugelassenen Wegen. Zugelassen ist allein der Entzug einzelner
+eigener Einträge über gNMI. Ein zugelassener Weg ersetzt die Freigabe des Ziels nach LH-RB-05 nicht.
 
-- **Anlage und Änderung:** Der Adapter lehnt sie ab, ohne zu schreiben. LH-FA-05 beschreibt den angestrebten Umfang und
-  gilt erst mit der Freigabe eines Wegs dafür.
-- **Entzug:** Vor jedem Entzug liest der Adapter mit Beleg nach LH-RB-05, an welchen Anwendungsorten der Filter
-  verwendet wird. Ein Entfernen, das Zugriff öffnet, ist eine Erweiterung, kein Entzug; der Adapter lehnt es ab.
+- **Anlage und Änderung:** Der Adapter lehnt sie ab, ohne zu schreiben. Das gilt auch für das Binden an Anwendungsorte
+  und das Lösen davon. Was LH-FA-05, LH-FA-07, LH-FA-08 und LH-FA-12 über Anlegen, Ändern und Binden verlangen, gilt
+  erst, wenn ein Weg dafür zugelassen ist.
+- **Entzug:** Vor jedem Entzug liest der Adapter, an welchen Anwendungsorten der Filter verwendet wird. Wird er auch
+  außerhalb des Verwaltungsbereichs verwendet, lehnt der Adapter ab, ohne zu schreiben. Fehlt der Beleg für dieses
+  Lesen, gilt LH-RB-05, Punkt „Fehlt der Beleg bei einem Lesen“.
+- **Entfernen, das Zugriff öffnet:** Es ist eine Erweiterung, kein Entzug; der Adapter lehnt es ab.
 - **NETCONF:** Über NETCONF schreibt der Adapter nichts, auch keinen Entzug.
-- **Ein Weg je Art von Einträgen:** Wird ein anderer Weg freigegeben, laufen darüber alle Änderungen dieser Art, auch
+- **Ein Weg je Art von Einträgen:** Wird ein anderer Weg zugelassen, laufen darüber alle Änderungen dieser Art, auch
   Entzüge. Ist er versperrt, wartet der Auftrag; der Adapter weicht auf keinen zweiten Weg aus.
-- **Freigabe eines Wegs:** Sie setzt voraus, dass der Vertrag der BLF-Provisionierung den Weg zulässt und dessen
-  Vertragsfälle an jeder unterstützten SR-Linux-Version und Plattform bestanden sind, nicht allein im Container.
+- **Zulassung eines weiteren Wegs:** Sie setzt voraus, dass der Vertrag der BLF-Provisionierung den Weg zulässt und
+  dessen Vertragsfälle an jeder unterstützten SR-Linux-Version und Plattform bestanden sind. Ein Lauf im Container
+  belegt keine Hardware.
+- **Vertragsfälle vor der Zulassung:** Sie laufen an der Instanz nach LH-QA-05 mit einer nicht veröffentlichten
+  Adapterversion, die den Weg enthält. Einen Schalter, der ihn in einer veröffentlichten Version öffnet, gibt es nicht.
 
 **Nachweis:** Tests, dass der Adapter
 
-- eine Anlage und eine Änderung ohne Schreiben ablehnt;
+- eine Anlage, eine Änderung, ein Binden und ein Lösen ohne Schreiben ablehnt;
+- einen Entzug ohne Schreiben ablehnt, wenn der Filter auch außerhalb des Verwaltungsbereichs verwendet wird;
 - ein Entfernen ablehnt, das Zugriff öffnet;
 - bei fehlendem Beleg für die Anwendungsorte des Filters keinen Entzug als erfolgreich meldet;
 - nie über NETCONF schreibt.
