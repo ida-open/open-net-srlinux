@@ -32,7 +32,8 @@ Traffic-Filter-Regeln) samt ihrer Anwendungsorte im freigegebenen Verwaltungsber
 NAT, Load Balancing und allgemeine Geräteverwaltung sind nicht Gegenstand.
 
 Voraussetzung für jeden Einsatz ist ein belegtes Leserecht (LH-RB-05). Bis dafür ein Weg nachgewiesen ist,
-wird der Adapter für kein SR-Linux-Ziel freigegeben.
+wird der Adapter für kein SR-Linux-Ziel freigegeben. Welche Änderungen er schreiben darf, regelt LH-RB-06; bis zu einer
+weiteren Freigabe ist das allein der Entzug.
 
 Bezugsgrundlage: <https://github.com/ida-open/open-net> (LH-FA-06, LH-FA-07, LH-FA-08, LH-FA-09,
 LH-FA-13 des Open-Net-Lastenhefts; die Port-Verträge der BLF-Provisionierung). 
@@ -351,6 +352,7 @@ Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext 
 **Anforderung:** Die technische Identität erhält nur minimal privilegierte Rechte für den
 Verwaltungsbereich, dazu das Leserecht nach LH-RB-05; die Positivliste für Regeln, Anwendungsorte und
 Aktionen ist Bestandteil der Zielbindung; überlappende unkoordinierte Schreibbereiche werden nicht freigegeben.
+Die Identität darf weder die Regeln ändern, aus denen ihre eigenen Rechte entstehen, noch Sitzungen anderer beenden.
 
 **Nachweis:** Prüfung der erteilten Rechte gegen die Positivliste; Negativtest mit überhöhten
 Rechten und überlappenden Bindungen.
@@ -385,10 +387,12 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
   und gehört zu keiner Open-NET-Installation. Der Adapter verhält sich dort wie an jedem anderen Ziel; einen
   Schalter, der die Prüfung des Belegs abstellt, gibt es nicht. LH-QA-05 ist deshalb erst erfüllbar, wenn ein
   Weg zum Beleg besteht.
-- **Grenze:** Für SR Linux ist kein Weg nachgewiesen. An SR Linux 26.3.3 (Container) fehlen verbotene Einträge in
-  Listen und verbotene Felder über gNMI und über NETCONF ohne Fehler und ohne Hinweis. Über NETCONF ist außerdem
-  gemessen, dass eine Regel der Rolle auch die Regeln dieser Rolle verbirgt. Bis ein Weg nachgewiesen ist, wird
-  der Adapter für kein SR-Linux-Ziel freigegeben.
+- **Grenze:** Für SR Linux ist kein Weg nachgewiesen. An SR Linux 26.3.3 und 26.7.2 (Container) fehlen verbotene
+  Einträge in Listen und verbotene Felder über gNMI und über NETCONF ohne Fehler und ohne Hinweis. Über NETCONF
+  verbirgt eine Regel der Rolle auch die Regeln dieser Rolle. Kandidat für den Beleg ist gNSI Pathz: Beide Versionen
+  liefern die geltende Policy vollständig oder gar nicht, und mit passendem Beleg fehlte in den Messungen kein
+  Eintrag. Der Nachweis nach dem nächsten Absatz steht aus, ebenso jede Messung an echter Hardware. Bis er
+  vorliegt, wird der Adapter für kein SR-Linux-Ziel freigegeben.
 
 **Nachweis:** Je Adapterversion, unterstützter SR-Linux-Version und verwendeter Konfiguration sind bestanden:
 
@@ -402,6 +406,28 @@ In jedem dieser Fälle sind der Identität in einem weiteren Lauf auch die Regel
 
 Den Vertragsfall verlangt die BLF-Provisionierung; ob auch die beiden Tests bestanden sind, prüft, wer den
 Adapter einbindet.
+
+### LH-RB-06 — Zugelassene Schreibwege
+
+**Anforderung:** Der Adapter schreibt an SR Linux nur auf Wegen, die für diese Art von Einträgen freigegeben sind.
+Freigegeben ist allein der Entzug einzelner eigener Einträge über gNMI. LH-RB-05 gilt daneben unverändert.
+
+- **Anlage und Änderung:** Der Adapter lehnt sie ab, ohne zu schreiben. LH-FA-05 beschreibt den angestrebten Umfang und
+  gilt erst mit der Freigabe eines Wegs dafür.
+- **Entzug:** Vor jedem Entzug liest der Adapter mit Beleg nach LH-RB-05, an welchen Anwendungsorten der Filter
+  verwendet wird. Ein Entfernen, das Zugriff öffnet, ist eine Erweiterung, kein Entzug; der Adapter lehnt es ab.
+- **NETCONF:** Über NETCONF schreibt der Adapter nichts, auch keinen Entzug.
+- **Ein Weg je Art von Einträgen:** Wird ein anderer Weg freigegeben, laufen darüber alle Änderungen dieser Art, auch
+  Entzüge. Ist er versperrt, wartet der Auftrag; der Adapter weicht auf keinen zweiten Weg aus.
+- **Freigabe eines Wegs:** Sie setzt voraus, dass der Vertrag der BLF-Provisionierung den Weg zulässt und dessen
+  Vertragsfälle an jeder unterstützten SR-Linux-Version und Plattform bestanden sind, nicht allein im Container.
+
+**Nachweis:** Tests, dass der Adapter
+
+- eine Anlage und eine Änderung ohne Schreiben ablehnt;
+- ein Entfernen ablehnt, das Zugriff öffnet;
+- bei fehlendem Beleg für die Anwendungsorte des Filters keinen Entzug als erfolgreich meldet;
+- nie über NETCONF schreibt.
 
 ## 5. Globale Out-of-Scope-Punkte
 
