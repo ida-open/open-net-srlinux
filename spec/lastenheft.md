@@ -374,8 +374,9 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
 - **Fehlt er nur für nicht deklarierte Inhalte:** Betrifft das fehlende Leserecht allein Inhalte, die die
   Ressourcenklasse nicht deklariert, bleibt das Ergebnis des Lesens bestehen, und Aufträge laufen, auch ein
   Entzug. Der Adapter meldet solche Inhalte als vorhanden, wenn er sie kennt, sonst als ungeklärt, nie als
-  nicht vorhanden. Angaben, die Kennung, Eigentum (LH-FA-12), Anwendungsorte oder Aktivsein einer Regel belegen,
-  zählen nie zu den nicht deklarierten Inhalten; fehlt der Beleg dafür, gilt der vorige Punkt.
+  nicht vorhanden. Für Angaben, die Kennung, Eigentum (LH-FA-12), Anwendungsorte oder Aktivsein einer Regel
+  belegen, gilt das nicht: Fehlt der Beleg dafür, gilt der vorige Punkt. Eine lesbar abgeschaltete Regel meldet
+  der Adapter auch dann, wenn die Ressourcenklasse das Abschalten nicht deklariert.
 - **Verborgene fremde Einträge:** Der Adapter löscht oder ersetzt nie einen ganzen Filter, sondern nur eigene
   Einträge und eigene Zuordnungen zu Anwendungsorten, auch mit Beleg.
 - **Leserecht und minimale Rechte:** Das Leserecht in diesem Umfang gehört zu den Rechten nach LH-RB-04. Es
