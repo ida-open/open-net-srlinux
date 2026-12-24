@@ -1,0 +1,8 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+REST10 ok '' ['rest10'] 1798130252
+Verbindungen, die erst nach gNMI=10 begonnen haben (Runde, Beginn, angemeldet nach s): 32 angenommen 4 abgewiesen 28
+  mit ALTEM Wert: []
+  mit neuem: [(0, 0.265, 1.76), (2, 0.28, 1.68), (5, 0.268, 1.51), (7, 0.261, 1.57)]
+Rest10 weg nach 622s
+Ende nach 622s

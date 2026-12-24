@@ -1,0 +1,10 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### Frist 1 min, K versucht es alle 20.0 s: ok
+  Entwuerfe ['netk'] nach 308s, 14 Versuche, letzte Antwort "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry 50 description rest50' "
+  ohne weitere Versuche: Entwuerfe [] nach 64s
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+### Frist 1 min, K versucht es alle 20.0 s: ok
+  Entwuerfe ['netk'] nach 304s, 14 Versuche, letzte Antwort "At line 2: Error: No authorization to execute command: 'set / acl acl-filter t1 type ipv4 entry 50 description rest50' "
+  ohne weitere Versuche: Entwuerfe [] nach 101s

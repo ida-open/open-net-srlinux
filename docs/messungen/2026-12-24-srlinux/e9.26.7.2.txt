@@ -1,0 +1,16 @@
+### Admin entfernt den Rest: ['fremd', 'netk'] K verwirft: "At line 2: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=50]: No authorization to execute command: 'set / acl acl-filter t1 type ipv4"
+  V versucht es: "At line 1: Error: No authorization to execute command: 'tools / system configuration candidate netk clear' " ['fremd', 'netk']
+  Admin: tools system configuration candidate netk clear -> "/system/configuration/candidate[name=netk]:\n    Cleared candidate 'netk'\n\n" | Entwuerfe ['fremd'] | Geraet unveraendert True
+  K ohne Leserecht, neuer Auftrag: 'Nothing to discard. Starting new transaction. All changes have been committed. Leaving candidate mode. ' {10: 'hidden', 20: 'visible', 50: 'eigen', 52: 'auftrag', 53: 'eigen53'}
+  Entwurf von K leer: '' | fremder Entwurf unveraendert: 'insert / acl acl-filter t1 type ipv4 entry 55 description vonV '
+  waehrend offener Sitzung von K: 5037 "/system/configuration/candidate[name=netk]: Cleared session '5037' /system/configuration/candidate[name=netk]: Cleared candidate 'netk' " | Sitzung None | commit "Your configuration session was terminated At line 3: Parsing error: Unknown token 'commit'. Options are ['!', '#', '..'," [10, 20, 50, 52, 53]
+### Rest liegt, K darf ihn nicht lesen, Werk 10080: ['netk'], K verwirft: "At line 2: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=50]: No authorization to execute command: 'set / acl acl-filter t1 type ipv4"
+  Rest liegt 26s, dann Frist 1 min: ok, Rest ['netk']
+  Rest weg True nach 97s ab Umstellung, 123s ab letztem Setzen | Geraet unveraendert True
+  K weiter ohne Leserecht: discard stay 'Nothing to discard. Starting new transaction. ' | neuer Auftrag 'Nothing to discard. Starting new transaction. All changes have been committed. Leaving candidate mode. ' {10: 'hidden', 20: 'visible', 50: 'eigen', 52: 'auftrag', 53: 'eigen53'}
+  mit Recht: diff ''
+### Rest liegt, K darf ihn nicht lesen, Werk 10080: ['netk'], K verwirft: "At line 2: Error in /acl/acl-filter[name=t1][type=ipv4]/entry[sequence-id=50]: No authorization to execute command: 'set / acl acl-filter t1 type ipv4"
+  Rest liegt 156s, dann Frist 1 min: ok, Rest []
+  Rest weg True nach 3s ab Umstellung, 158s ab letztem Setzen | Geraet unveraendert True
+  K weiter ohne Leserecht: discard stay 'Nothing to discard. Starting new transaction. ' | neuer Auftrag 'Nothing to discard. Starting new transaction. All changes have been committed. Leaving candidate mode. ' {10: 'hidden', 20: 'visible', 50: 'eigen', 52: 'auftrag', 53: 'eigen53'}
+  mit Recht: diff ''
