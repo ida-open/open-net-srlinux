@@ -40,7 +40,7 @@ LH-FA-13 des Open-Net-Lastenhefts; die Port-Verträge der BLF-Provisionierung).
 
 **Geltungsbereich im Ziel:**
 
-- Ein SR-Linux-System (Container-Instanz) je Zielbindung; der Verwaltungsbereich (Network-Instanz
+- Ein SR-Linux-System (Gerät oder Container-Instanz) je Zielbindung; der Verwaltungsbereich (Network-Instanz
   und Interfaces) ist Bestandteil der Bindung.
 - Ein Gerät ist kein Open-NET-Mandant; die Mandanten der Open-NET-Installation gehören zu deren
   Datenhaltung, welchen ein Auftrag meint, trägt der Aufruf.
@@ -234,9 +234,11 @@ gelesenem Zielzustand als erfolgreich.
 **Akzeptanzkriterien:**
 
 - **Happy Path:** Gegeben: Ein freigegebener Auftrag. Wenn: ein Schreibschritt ansteht. Dann: wird
-  die Sitzung vor dem Schreiben geprüft und der Commit erst bei erwarteter Wirkung ausgeführt.
+  die Sitzung vor dem Schreiben geprüft und erst geschrieben, wenn die erwartete Wirkung feststeht: über gNMI vor dem
+  Senden des Sets, sonst vor dem Commit.
 - **Boundary:** Gegeben: STOP nach Teilerfolg. Wenn: die Sitzung unterbrochen wird. Dann: werden
-  keine weiteren Änderungen ausgeführt und die Candidate-Konfiguration verworfen.
+  keine weiteren Änderungen ausgeführt: über gNMI folgt kein weiteres Set, eine offene Candidate-Konfiguration wird
+  verworfen.
 - **Negative:** Gegeben: Ein unbekannter Ausgang (Timeout nach dem Commit). Wenn: er eintritt.
   Dann: führt er nicht zu blindem Wiederholen.
 
@@ -345,11 +347,11 @@ Gerätezugangsdaten, Candidate-Konflikten, Fremdbestand und Drift durch externe 
 
 **Anforderung:** SR-Linux-gNMI-Schnittstelle (JSON-IETF, Candidate-Konfiguration, Commit) als
 Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository.
-Unterstützt werden nur SR-Linux-Versionen ab 26.7.3. Nennt das Gerät eine ältere oder keine lesbare Version, führt der
-Adapter dort keinen Auftrag aus.
+Unterstützt werden nur SR-Linux-Versionen ab 26.7.3, und von diesen nur solche, für die die Nachweise nach LH-RB-05
+bestanden sind. Nennt das Gerät eine andere oder keine lesbare Version, führt der Adapter dort keinen Auftrag aus.
 
-**Nachweis:** API-Vertrag und unterstützte SR-Linux-Version vor Freigabe bestätigen; Negativtest mit einer älteren und
-einer nicht lesbaren Version.
+**Nachweis:** API-Vertrag und unterstützte SR-Linux-Version vor Freigabe bestätigen; Negativtest mit einer älteren,
+einer neueren nicht nachgewiesenen und einer nicht lesbaren Version.
 
 ### LH-RB-04 — Rechte im Ziel
 
@@ -387,10 +389,10 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
   Einträge und eigene Zuordnungen zu Anwendungsorten, auch mit Beleg.
 - **Leserecht und minimale Rechte:** Das Leserecht in diesem Umfang gehört zu den Rechten nach LH-RB-04. Es
   erweitert das Schreibrecht nicht.
-- **Testinstanzen:** Die Instanz nach LH-QA-05 braucht keine Freigabe. Sie trägt nur synthetische Konfiguration
-  und gehört zu keiner Open-NET-Installation. Der Adapter verhält sich dort wie an jedem anderen Ziel; einen
-  Schalter, der die Prüfung des Belegs abstellt, gibt es nicht. LH-QA-05 ist deshalb erst erfüllbar, wenn ein
-  Weg zum Beleg besteht, für die Anlage außerdem ein Weg nach LH-RB-06.
+- **Testinstanzen:** Die Instanz nach LH-QA-05 und ein Testgerät nach LH-RB-06 brauchen keine Freigabe. Sie tragen nur
+  synthetische Konfiguration und gehören zu keiner Open-NET-Installation. Der Adapter verhält sich dort wie an jedem
+  anderen Ziel; einen Schalter, der die Prüfung des Belegs abstellt, gibt es nicht. LH-QA-05 ist deshalb erst
+  erfüllbar, wenn ein Weg zum Beleg besteht, für die Anlage außerdem ein Weg nach LH-RB-06.
 - **Grenze:** Für SR Linux ist kein Weg nachgewiesen. An SR Linux 26.3.3 und 26.7.2 (Container) fehlen verbotene
   Einträge in Listen und verbotene Felder über gNMI und über NETCONF ohne Fehler und ohne Hinweis. Über NETCONF
   verbirgt eine Regel der Rolle auch die Regeln dieser Rolle. Kandidat für den Beleg ist gNSI Pathz: Beide Versionen
@@ -430,8 +432,10 @@ eigener Einträge über gNMI. Ein zugelassener Weg ersetzt die Freigabe des Ziel
 - **Zulassung eines weiteren Wegs:** Sie setzt voraus, dass der Vertrag der BLF-Provisionierung den Weg zulässt und
   dessen Vertragsfälle an jeder unterstützten SR-Linux-Version und Plattform bestanden sind. Ein Lauf im Container
   belegt keine Hardware.
-- **Vertragsfälle vor der Zulassung:** Sie laufen an der Instanz nach LH-QA-05 mit einer nicht veröffentlichten
-  Adapterversion, die den Weg enthält. Einen Schalter, der ihn in einer veröffentlichten Version öffnet, gibt es nicht.
+- **Vertragsfälle vor der Zulassung:** Sie laufen an der Instanz nach LH-QA-05, für eine Hardware-Plattform an einem
+  Testgerät dieser Plattform, das ebenfalls nur synthetische Konfiguration trägt und zu keiner Open-NET-Installation
+  gehört. Die Adapterversion dafür enthält den Weg und wird nicht veröffentlicht. Einen Schalter, der ihn in einer
+  veröffentlichten Version öffnet, gibt es nicht.
 
 **Nachweis:** Tests, dass der Adapter
 
