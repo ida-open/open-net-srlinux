@@ -348,10 +348,16 @@ Gerätezugangsdaten, Candidate-Konflikten, Fremdbestand und Drift durch externe 
 **Anforderung:** SR-Linux-gNMI-Schnittstelle (JSON-IETF, Candidate-Konfiguration, Commit) als
 Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository.
 Unterstützt werden nur SR-Linux-Versionen ab 26.7.3, und von diesen nur solche, für die die Nachweise nach LH-RB-05
-bestanden sind. Nennt das Gerät eine andere oder keine lesbare Version, führt der Adapter dort keinen Auftrag aus.
+bestanden sind, je Plattform. Nennt das Gerät eine andere Version oder Plattform oder ist eine davon nicht lesbar, führt
+der Adapter dort keinen Auftrag aus.
 
-**Nachweis:** API-Vertrag und unterstützte SR-Linux-Version vor Freigabe bestätigen; Negativtest mit einer älteren,
-einer neueren nicht nachgewiesenen und einer nicht lesbaren Version.
+Die Nachweise für eine weitere Version oder Plattform laufen an den Testinstanzen nach LH-RB-05 mit einer Adapterversion,
+die genau diese zusätzlich zulässt und nicht veröffentlicht wird. Auch sie lässt keine Version vor 26.7.3 zu. Einen
+Schalter, der die Prüfung von Version oder Plattform in einer veröffentlichten Version abstellt, gibt es nicht.
+
+**Nachweis:** API-Vertrag, unterstützte SR-Linux-Version und Plattform vor Freigabe bestätigen; Negativtest mit einer
+älteren, einer neueren nicht nachgewiesenen und einer nicht lesbaren Version sowie mit einer nicht nachgewiesenen und
+einer nicht lesbaren Plattform.
 
 ### LH-RB-04 — Rechte im Ziel
 
@@ -400,7 +406,8 @@ er dort keinen Auftrag aus, auch keinen Entzug, keine Bestandsaufnahme und keine
   Eintrag. Der Nachweis nach dem nächsten Absatz steht aus, ebenso jede Messung an echter Hardware. Bis er
   vorliegt, wird der Adapter für kein SR-Linux-Ziel freigegeben.
 
-**Nachweis:** Je Adapterversion, unterstützter SR-Linux-Version und verwendeter Konfiguration sind bestanden:
+**Nachweis:** Je Adapterversion, unterstützter SR-Linux-Version, Plattform und verwendeter Konfiguration sind die
+folgenden Punkte bestanden. Ein Lauf im Container belegt keine Hardware.
 
 - der Vertragsfall `PTC-CT-36` der BLF-Provisionierung für jede Ressourcenklasse, auch eine nur gelesene;
 - ein Test, bei dem der Identität vor einer Anlage die Zuordnung des Filters zu einem Anwendungsort außerhalb des

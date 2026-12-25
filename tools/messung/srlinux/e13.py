@@ -8,7 +8,7 @@ KR = '/ system configuration role kr rule '
 AEND = {'neu': (51, f'set / {T1} 51 description rest'), 'geändert': (50, f'set / {T1} 50 description rest50'), 'gelöscht': (53, f'delete / {T1} 53')}
 def fremd(): shot('v', 'enter candidate private name fremd', f'set / {T1} 55 description vonV')
 def zeile(b): return b.replace('\r', '').strip()
-def fall(art, teil, c, n, sitzung):
+def fall(art, teil, c, n):
     fresh(); rot(pol(RECHT)); fremd(); rest(c, *([f'set / {T1} 54 description offen'] if teil == 'teils' else []))
     if art == 'Policy': rot(pol(RECHT, rule('d', S(n), 'DENY', user='k')))
     if art == 'nur Schreiben': rot(pol(RECHT, rule('d', S(n), 'DENY', mode='WRITE', user='k')))
@@ -20,14 +20,13 @@ def fall(art, teil, c, n, sitzung):
     if art == 'Rolle': cfg(N, f'delete {KR}"acl acl-filter t1 type ipv4 entry {n}"'); cfg(N, '/ system configuration pathz use-exclusively true')
     return dict(frage=frage, discard=d, antwort=zeile(b), sitzung_danach=s, weg=weg, gleich=gleich, fremder_entwurf=fr, naechster=(f2, d2), auftrag=e.get(52), rest_wirksam=any('rest' in x for x in e.values()) or (53 not in e))
 if sys.argv[4] == 'matrix':
-    x = SC('v', 'enter candidate private name vsitz'); erst = True
+    erst = True
     for art in sys.argv[5].split(','):
         for teil in ('ganz', 'teils'):
             for op, (n, c) in AEND.items():
-                r = fall(art.replace('-', ' '), teil, c, n, x)
+                r = fall(art.replace('-', ' '), teil, c, n)
                 if erst: print('  Texte:', repr(r['discard']), '|', repr(r['antwort'])); erst = False
                 print(f"  {art} | {teil} | {op}: Rückfrage {r['frage']} | discard abgewiesen {'No authorization' in (r['discard'] or '')}, darin Nothing {'Nothing to discard' in (r['discard'] or '')} | Cleared {'Cleared candidate' in r['antwort']}, Rest weg {r['weg']}, Sitzung danach {r['sitzung_danach']} | Gerät gleich {r['gleich']}, fremder Entwurf {r['fremder_entwurf']} | nächster Lauf Rückfrage {r['naechster'][0]}, {r['naechster'][1]!r}, Auftrag {r['auftrag']}, Rest wirksam {r['rest_wirksam']}", flush=True)
-    x.kill()
 else:
     # abriss <ms,ms,...> <Runden>: Client wird beendet; netz <ms,ms,...> <Runden>: Pakete gehen ab dann verloren, ssh-server timeout 10
     netz = sys.argv[4] == 'netz'; cfg(N, f'/ system ssh-server mgmt timeout {10 if netz else 0}'); time.sleep(5)
