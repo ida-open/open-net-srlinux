@@ -318,7 +318,7 @@ Abgleich, Entzug, Drift und Wiederholung gegen die echte Instanz prüfen.
 
 ### LH-QA-06 — Dokumentation
 
-**Anforderung:** Bindung, Rechte, unterstützte Versionen, Grenzen, Semantiknachweis und
+**Anforderung:** Bindung, Rechte, unterstützte Versionen und Plattformen, Grenzen, Semantiknachweis und
 Wiederanlauf dokumentieren.
 
 **Nachweis:** Integration anhand Anleitung nachvollziehen.
@@ -349,15 +349,17 @@ Gerätezugangsdaten, Candidate-Konflikten, Fremdbestand und Drift durch externe 
 Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository.
 Unterstützt werden nur SR-Linux-Versionen ab 26.7.3, und von diesen nur solche, für die die Nachweise nach LH-RB-05
 bestanden sind, je Plattform. Nennt das Gerät eine andere Version oder Plattform oder ist eine davon nicht lesbar, führt
-der Adapter dort keinen Auftrag aus.
+der Adapter dort keinen Auftrag aus. Ein Container zählt als eigene Plattform, auch wenn er den Namen eines
+Hardware-Modells nennt; kann der Adapter beides nicht unterscheiden, gilt die Plattform als nicht lesbar.
 
-Die Nachweise für eine weitere Version oder Plattform laufen an den Testinstanzen nach LH-RB-05 mit einer Adapterversion,
-die genau diese zusätzlich zulässt und nicht veröffentlicht wird. Auch sie lässt keine Version vor 26.7.3 zu. Einen
+Die Nachweise für eine weitere Version oder Plattform laufen an den Testinstanzen nach LH-RB-05 mit einer
+Adapterversion, die genau diese zusätzlich zulässt und nicht veröffentlicht wird. Auch sie lässt keine Version vor
+26.7.3 zu. Vor der Freigabe eines Ziels werden die Nachweise mit der veröffentlichten Adapterversion wiederholt. Einen
 Schalter, der die Prüfung von Version oder Plattform in einer veröffentlichten Version abstellt, gibt es nicht.
 
 **Nachweis:** API-Vertrag, unterstützte SR-Linux-Version und Plattform vor Freigabe bestätigen; Negativtest mit einer
 älteren, einer neueren nicht nachgewiesenen und einer nicht lesbaren Version sowie mit einer nicht nachgewiesenen und
-einer nicht lesbaren Plattform.
+einer nicht lesbaren Plattform, auch mit Hardware, wenn nur der Container nachgewiesen ist.
 
 ### LH-RB-04 — Rechte im Ziel
 
