@@ -132,6 +132,21 @@ Pathz und *Entwurf* ein Eintrag unter `system configuration candidate`.
 | `SPEC-035` | Wird dem Konto nach dem Füllen das Lese- oder Schreibrecht an einem Eintrag entzogen, gelingt sein `commit` trotzdem und wirkt (26.7.2). |
 | `SPEC-036` | Endet die Verbindung kurz nach dem Senden von `clear`, ist der Rest weg oder liegt noch (26.7.2). War die Antwort mit `Cleared candidate` angekommen, war er immer weg. Kam `clear` am Gerät an, war es nach einem Netzabbruch binnen etwa anderthalb Sekunden wieder frei; wurde nur der Client beendet, gelang nach 2 s eine neue Sitzung. Riss das Netz vorher ab (ein Lauf), blieb der Rest liegen, und die Sperre endete erst nach `SPEC-024`, bei `ssh-server timeout` 10 s nach 40 s. Der wirksame Stand blieb unverändert, fremde Entwürfe ebenso, soweit `clear` gesendet war. Lag der Rest noch, wies das Gerät das nächste `discard stay` erneut ab. |
 
+**Speichern und Neustart**
+
+Gemessen an 26.7.2. *Neustart* heißt hier: Der Container wurde hart beendet und neu gestartet, je Fall ein Lauf, mit
+`auto-save` ohne Pause nach der Antwort drei. Stromausfall und ein Neustart durch das Gerät selbst sind nicht gemessen.
+
+| ID | Gerät tut |
+|---|---|
+| `SPEC-037` | Ein Commit wirkt sofort, steht aber nur dann im gespeicherten Stand, wenn gespeichert wird. Ohne Speichern nahm ein Neustart Anlagen und Entzüge zurück, über gNMI und über die CLI: Der entzogene Eintrag war wieder da. `system configuration auto-save` ist ab Werk `false`. |
+| `SPEC-038` | Mit `auto-save true` war die Änderung bei der Antwort auf das Set schon gespeichert und überstand einen Neustart ohne Pause danach. Scheitert das Speichern, gemessen an einer Datei, die sich nicht ersetzen lässt, weist das Gerät Set und Commit ab, und der laufende Stand bleibt unverändert. Schon das Einschalten speichert den ganzen laufenden Stand, auch nicht gespeicherte Änderungen eines anderen Kontos. |
+| `SPEC-039` | `auto-save` liest das Konto über gNMI mit `type all`. Bei verbotenem Lesen ist die Antwort leer; mit `type config` ist sie es auch, wenn der Wert nicht gesetzt ist. |
+| `SPEC-040` | Den gespeicherten Stand liest das Konto über NETCONF aus `startup` und in der CLI mit `info from startup`; `diff startup` zeigt den Unterschied zum laufenden. Verbietet die Policy einen Eintrag, fehlt er auch dort ohne Hinweis. Ob der gespeicherte Stand abweicht, zeigt allein dieses Lesen: Wurde die Datei bei eingeschaltetem `auto-save` zurückgesetzt, blieb der Wert `true`. |
+| `SPEC-041` | `tools system configuration save` speichert den ganzen laufenden Stand, auch nicht gespeicherte Änderungen anderer, und braucht bei aktiver Policy ein Schreibrecht auf `/tools/system/configuration/save`. |
+| `SPEC-042` | Nach dem Neustart galt dieselbe Policy, auch ihre Verbote, ebenso das gespeicherte `use-exclusively`. Ein liegen gebliebener Entwurf war fort. |
+| `SPEC-043` | `enter candidate` ohne Zusatz öffnet den gemeinsamen Entwurf `default`: Der Commit macht auch wirksam, was ein anderes Konto dort über NETCONF abgelegt und nicht übernommen hat. `enter candidate private` übernimmt das nicht. |
+
 ## 7. Festlegungen der Harness-Werkzeuge
 
 <!--
@@ -157,3 +172,4 @@ schärft, deklariert die ADR aufwärts in ihrem `Schärft:`-Feld
 | Datum | Änderung |
 |---|---|
 | 2026-12-24 | Initial: gemessenes Geräteverhalten |
+| 2026-12-25 | Geräteverhalten beim Speichern und beim Neustart |

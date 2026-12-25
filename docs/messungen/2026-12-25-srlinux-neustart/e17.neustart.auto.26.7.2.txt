@@ -1,0 +1,11 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  Policy für k: ok
+### Neustart, Fall auto
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  auto-save true ok
+  vorher: Policy 431 Byte, k schreibt 59 (verboten): 'FEHLER PERMISSION_DENIED: Error in /acl/acl-filter[type=ipv4', liest /system/name (nicht erlaubt): [{}] | set / system configuration pathz use-exclusively true  | Entwürfe ['fremd']
+  K: gNMI Set ok | CLI n '/etc/opt/srlinux/config.json' All changes have been committed. Leaving candidate mode.  | laufend {20: 'visible', 41: 'neu-cli', 51: 'neu-gnmi'} | gespeichert {20: 'visible', 41: 'neu-cli', 51: 'neu-gnmi'}
+  bereit nach 19s
+  nachher: laufend {20: 'visible', 41: 'neu-cli', 51: 'neu-gnmi'} | gespeichert {20: 'visible', 41: 'neu-cli', 51: 'neu-gnmi'}
+  nachher: Policy 431 Byte, k schreibt 59 (verboten): 'FEHLER PERMISSION_DENIED: Error in /acl/acl-filter[type=ipv4', liest /system/name (nicht erlaubt): [{}] | set / system configuration pathz use-exclusively true  | Entwürfe [] | ganze Policy gleich True

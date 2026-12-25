@@ -31,6 +31,38 @@ sind die Harness-Kommandos:
 - `make docs-check-host` prüft Doku-Referenzen, sobald `d-check` durch
   `make dcheck-fetch` bereitgestellt wurde.
 
+## Hinweis für Betreiber: Änderungen dauerhaft speichern
+
+SR Linux speichert Änderungen ab Werk nicht dauerhaft. Nach einem Neustart gilt
+wieder der zuletzt gespeicherte Stand: Ein entzogener Zugriff ist dann wieder
+offen, auch wenn der Entzug vorher gewirkt hat. Schalten Sie deshalb am Gerät
+`auto-save` ein. Das gilt für Entzüge von Hand ebenso wie für die eines Werkzeugs.
+
+1. **Vergleichen:** `diff startup` zeigt, was läuft, aber nicht gespeichert ist.
+   Führen Sie den Befehl mit einem Konto aus, das alles lesen darf; was es nicht
+   lesen darf, fehlt ohne Hinweis.
+2. **Klären:** Entscheiden Sie, was davon bleiben soll, auch bei Entzügen, die
+   schon als erledigt gelten. Der nächste Schritt speichert alles, was läuft.
+3. **Speichern und einschalten,** in einem privaten Entwurf:
+
+   ```text
+   enter candidate private
+   set / system configuration auto-save true
+   diff
+   ```
+
+   Zeigt `diff` allein `auto-save`, folgt `commit save`. Zeigt es mehr, brechen
+   Sie mit `discard now` ab und klären Sie zuerst, woher das kommt. Zeigt es nichts,
+   ist `auto-save` schon an. Ohne `private` kann der Commit fremde, noch nicht
+   übernommene Änderungen wirksam machen.
+4. **Prüfen:** `diff startup` zeigt danach nichts mehr an. Zeigt es noch etwas,
+   klären Sie es und speichern mit `tools system configuration save`.
+
+Danach speichert jeder Commit den ganzen laufenden Stand. Scheitert das Speichern,
+weist das Gerät den Commit ab. Gemessen ist das an SR Linux 26.7.2 im Container,
+nicht an Hardware und nicht bei Stromausfall; Einzelheiten nennt der
+[Messbericht](docs/messungen/2026-12-25-srlinux-neustart.md).
+
 ## Warum Open NET SR Linux Adapter?
 
 Open NET formuliert genehmigte Kommunikationsregeln; SR Linux setzt sie als

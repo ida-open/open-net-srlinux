@@ -32,6 +32,38 @@ yet available. The following harness commands are available:
 - `make docs-check-host` checks documentation references once `d-check` has
   been provided via `make dcheck-fetch`.
 
+## Note for operators: save changes permanently
+
+By factory default, SR Linux does not save changes permanently. After a restart,
+the last saved configuration applies again: access that was withdrawn is open
+again, even though the withdrawal had taken effect before. Therefore enable
+`auto-save` on the device. This applies to withdrawals by hand as well as by a tool.
+
+1. **Compare:** `diff startup` shows what is running but not saved. Run it with an
+   account that may read everything; whatever it may not read is missing without
+   notice.
+2. **Clarify:** Decide what should remain, including withdrawals already considered
+   done. The next step saves everything that is running.
+3. **Save and enable,** in a private candidate:
+
+   ```text
+   enter candidate private
+   set / system configuration auto-save true
+   diff
+   ```
+
+   If `diff` shows only `auto-save`, continue with `commit save`. If it shows more,
+   abort with `discard now` and first find out where it comes from. If it shows
+   nothing, `auto-save` is already enabled. Without `private`, the commit can
+   activate uncommitted changes made by others.
+4. **Check:** Afterwards, `diff startup` no longer shows anything. If it still does,
+   clarify it and save with `tools system configuration save`.
+
+From then on, every commit saves the entire running configuration. If saving fails,
+the device rejects the commit. This was measured on SR Linux 26.7.2 in a container,
+not on hardware and not with a power failure; see the
+[measurement report (German)](docs/messungen/2026-12-25-srlinux-neustart.md) for details.
+
 ## Why Open NET SR Linux Adapter?
 
 Open NET defines approved communication rules; SR Linux implements them as ACL

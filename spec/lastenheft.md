@@ -86,9 +86,10 @@ als Nachweisgegenstand, der Adapter das produktkonforme Gegenstück.
 ### LH-FA-02 — Betreiberbindung, Gerät und Zugang
 
 **Beschreibung:** Zugriffe erfolgen ausschließlich über freigegebene Gegenstellen und delegierte
-technische Rechte. Die Zielbindung nennt Geräteadresse, Verwaltungsbereich und technische
-Identität; die Authentisierung an der gNMI-Schnittstelle erfolgt mit Client-Zertifikat (mTLS) oder mit
-Zugangsdaten; sämtliche Zugangsdaten und Zertifikate kommen ausschließlich über den Secret-Port,
+technische Rechte. Die Zielbindung nennt Geräteadresse, Verwaltungsbereich, technische
+Identität und den Hostschlüssel für SSH; die Authentisierung an der gNMI-Schnittstelle erfolgt mit
+Client-Zertifikat (mTLS) oder mit Zugangsdaten, an der NETCONF-Schnittstelle mit einem Schlüssel;
+sämtliche Zugangsdaten und Zertifikate kommen ausschließlich über den Secret-Port,
 nie aus Quelltext oder Repository.
 
 **Akzeptanzkriterien:**
@@ -229,7 +230,7 @@ außerhalb des Regelumfangs.
 **Beschreibung:** Jeder Schreibschritt respektiert die Freigabe und Sperren der ApplySession. Der
 Adapter nutzt die Candidate-Konfiguration und den Commit-Mechanismus von SR Linux als
 Transaktionsklammer; über gNMI ist das ein einzelnes Set, das ganz oder gar nicht wirkt. Der Commit gilt erst mit
-gelesenem Zielzustand als erfolgreich.
+gelesenem Zielzustand als erfolgreich; ob er auch einen Neustart übersteht, sagt der Adapter nach LH-RB-07.
 
 **Akzeptanzkriterien:**
 
@@ -286,9 +287,12 @@ Festlegung ist in der Specification zu pinnen), damit Eigentumsnachweis und frei
 ### LH-QA-01 — Sicherheit
 
 **Anforderung:** TLS mit Hostprüfung (mTLS mit Client-Zertifikat); delegierte Rechte, keine
-globalen Admin-Zugangsdaten.
+globalen Admin-Zugangsdaten. Über SSH spricht der Adapter nur mit einer Gegenstelle, deren Hostschlüssel zur
+freigegebenen Bindung gehört; einen unbekannten oder geänderten Schlüssel nimmt er nie an. Verfahren und Prüfung
+bestimmt der Vertrag der BLF-Provisionierung.
 
-**Nachweis:** Negativtests für Zertifikat, fremde Gegenstelle und geschützte Objekte.
+**Nachweis:** Negativtests für Zertifikat, fremde Gegenstelle und geschützte Objekte; für SSH Negativtests mit
+unbekanntem und geändertem Hostschlüssel und der Vertragsfall `PTC-CT-30`.
 
 ### LH-QA-02 — Mandantentrennung
 
@@ -319,7 +323,8 @@ Abgleich, Entzug, Drift und Wiederholung gegen die echte Instanz prüfen.
 ### LH-QA-06 — Dokumentation
 
 **Anforderung:** Bindung, Rechte, unterstützte Versionen und Plattformen, Grenzen, Semantiknachweis und
-Wiederanlauf dokumentieren.
+Wiederanlauf dokumentieren, dazu die Einstellungen, die der Betreiber am Gerät setzt, darunter das dauerhafte Speichern
+(`auto-save`).
 
 **Nachweis:** Integration anhand Anleitung nachvollziehen.
 
@@ -346,13 +351,14 @@ Gerätezugangsdaten, Candidate-Konflikten, Fremdbestand und Drift durch externe 
 ### LH-RB-03 — Schnittstelle
 
 **Anforderung:** SR-Linux-gNMI-Schnittstelle (JSON-IETF, Candidate-Konfiguration, Commit) als
-Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository.
+Kandidat; Zugangsdaten ausschließlich über den Secret-Port, nie aus Quelltext oder Repository. NETCONF über SSH dient
+allein dem Lesen des gespeicherten Stands nach LH-RB-07.
 Unterstützt werden nur SR-Linux-Versionen ab 26.7.3, und von diesen nur solche, für die die Nachweise nach LH-RB-05
-bestanden sind, je Plattform. Nennt das Gerät eine andere Version oder Plattform oder ist eine davon nicht lesbar, führt
-der Adapter dort keinen Auftrag aus. Ein Container zählt als eigene Plattform, auch wenn er den Namen eines
-Hardware-Modells nennt; kann der Adapter beides nicht unterscheiden, gilt die Plattform als nicht lesbar.
+und LH-RB-07 bestanden sind, je Plattform. Nennt das Gerät eine andere Version oder Plattform oder ist eine davon
+nicht lesbar, führt der Adapter dort keinen Auftrag aus. Ein Container zählt als eigene Plattform, auch wenn er den
+Namen eines Hardware-Modells nennt; kann der Adapter beides nicht unterscheiden, gilt die Plattform als nicht lesbar.
 
-Die Nachweise für eine weitere Version oder Plattform laufen an den Testinstanzen nach LH-RB-05 mit einer
+Diese Nachweise laufen für eine weitere Version oder Plattform an den Testinstanzen nach LH-RB-05 mit einer
 Adapterversion, die genau diese zusätzlich zulässt und nicht veröffentlicht wird. Auch sie lässt keine Version vor
 26.7.3 zu. Vor der Freigabe eines Ziels werden die Nachweise mit der veröffentlichten Adapterversion wiederholt. Einen
 Schalter, der die Prüfung von Version oder Plattform in einer veröffentlichten Version abstellt, gibt es nicht.
@@ -367,9 +373,11 @@ einer nicht lesbaren Plattform, auch mit Hardware, wenn nur der Container nachge
 Verwaltungsbereich, dazu das Leserecht nach LH-RB-05; die Positivliste für Regeln, Anwendungsorte und
 Aktionen ist Bestandteil der Zielbindung; überlappende unkoordinierte Schreibbereiche werden nicht freigegeben.
 Die Identität darf weder die Regeln ändern, aus denen ihre eigenen Rechte entstehen, noch Sitzungen anderer beenden.
+Unter `/tools` erhält sie kein Schreibrecht. Setzt ein nach LH-RB-06 zugelassener Weg das Entfernen des eigenen Entwurfs
+voraus, erhält sie dort allein dieses Recht und nur für den Namen dieses Entwurfs.
 
 **Nachweis:** Prüfung der erteilten Rechte gegen die Positivliste; Negativtest mit überhöhten
-Rechten und überlappenden Bindungen.
+Rechten, auch unter `/tools`, und überlappenden Bindungen.
 
 ### LH-RB-05 — Belegtes Leserecht als Einsatzvoraussetzung
 
@@ -453,6 +461,41 @@ eigener Einträge über gNMI. Ein zugelassener Weg ersetzt die Freigabe des Ziel
 - ein Entfernen ablehnt, das Zugriff öffnet;
 - bei fehlendem Beleg für die Anwendungsorte des Filters keinen Entzug als erfolgreich meldet;
 - nie über NETCONF schreibt.
+
+### LH-RB-07 — Dauerhaft gespeicherter Stand
+
+**Anforderung:** Der Adapter nennt bei jedem Lesen einer Regel, auch wenn sie fehlt, und bei jeder Regel einer
+Bestandsaufnahme, ob dasselbe Lesen nach einem Neustart des Geräts dasselbe zeigte. Was ohne diesen
+Beleg aus einem Auftrag wird, bestimmt der Vertrag der BLF-Provisionierung („Dauerhaft gespeicherter Stand“).
+
+- **Angabe:** `PERSISTED`, wenn der gespeicherte Stand belegt mit dem Gezeigten übereinstimmt; `TRANSIENT`, wenn er
+  davon abweicht; sonst `UNDETERMINED`. Alle übrigen Angaben nennen den laufenden Stand.
+- **Beleg:** Der Adapter liest den gespeicherten Stand des Geräts, über NETCONF nur lesend. Für dieses Lesen gilt
+  LH-RB-05 ebenso. Eine Antwort auf das Schreiben oder ein eingeschaltetes `auto-save` genügt nicht, weil beides nichts
+  über frühere Änderungen und über spätere Änderungen am gespeicherten Stand sagt.
+- **Fehlt allein dieser Beleg,** lautet die Angabe `UNDETERMINED`. Das übrige Ergebnis des Lesens bleibt bestehen, und
+  Aufträge laufen; LH-RB-05, Punkt „Fehlt der Beleg bei einem Lesen“, gilt dafür nicht.
+- **Schreiben ohne dauerhaftes Speichern:** Der Adapter führt einen Auftrag nach LH-RB-06 auch aus, wenn das Gerät nicht
+  von selbst speichert. Ein Entzug wirkt so sofort.
+- **Kein eigenes Speichern:** Der Adapter löst kein Speichern aus, weder mit einem eigenen Befehl noch mit einem Commit,
+  der ausdrücklich speichert, und ändert `auto-save` nicht. Er würde sonst nicht gespeicherte Änderungen anderer
+  mitspeichern. Speichert das Gerät nach dem Willen des Betreibers bei jedem Commit, ist das kein eigenes Speichern.
+- **Betreiber:** Die Anleitung empfiehlt, den laufenden mit dem gespeicherten Stand zu vergleichen, Abweichungen zu
+  klären und erst dann zu speichern und `auto-save` einzuschalten.
+
+**Nachweis:** Der Vertragsfall `PTC-CT-37` der BLF-Provisionierung ist je Adapterversion, unterstützter
+SR-Linux-Version, Plattform und verwendeter Konfiguration für jede Ressourcenklasse und jede Operation
+bestanden, die LH-RB-06 zulässt; für eine weitere Operation, bevor sie zugelassen wird. Dabei gilt:
+
+- Der Lauf „Speichern nachträglich eingeschaltet“ und der Lauf „nur ein Stand geändert“ werden beide geführt. Speichert
+  das Gerät schon beim Einschalten, setzt der Test den gespeicherten Stand danach von außen zurück; bis zum nächsten
+  Speichern nennt der Adapter nie `PERSISTED`. Der Nachweis nennt, wie die Abweichung entsteht und für welche Version
+  gemessen ist, dass das Gerät beim Einschalten speichert.
+- Im Container genügt ein harter Neustart. An einer Hardware-Plattform kommen ein Stromausfall und ein Neustart durch
+  das Gerät selbst hinzu, bei zwei Steuerkarten auch deren Wechsel.
+- Ein Test belegt, dass der Adapter kein Speichern auslöst.
+- Ein Test entzieht der Identität allein das Lesen des gespeicherten Stands: Die Angabe lautet `UNDETERMINED`, und ein
+  Entzug wird ausgeführt.
 
 ## 5. Globale Out-of-Scope-Punkte
 

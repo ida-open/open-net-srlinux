@@ -1,0 +1,12 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  Policy für k: ok
+### auto-save an, gespeicherter Stand weicht durch Änderung der Datei ab
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  Set ok
+  auto-save aus, k hat 50 entzogen: k liest über NETCONF running ['20', '40'] | startup ['20', '40', '50'] | auto-save [False]
+  auto-save eingeschaltet: k liest über NETCONF running ['20', '40'] | startup ['20', '40'] | auto-save [True]
+  Datei auf den Stand vor dem Entzug gesetzt: k liest über NETCONF running ['20', '40'] | startup ['20', '40', '50'] | auto-save [True]
+  gespeichert laut Datei {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'} | laufend {20: 'visible', 40: 'alt-cli'}
+  /system: Saved current running configuration as initial (sta
+  gespeichert: k liest über NETCONF running ['20', '40'] | startup ['20', '40'] | auto-save [True]

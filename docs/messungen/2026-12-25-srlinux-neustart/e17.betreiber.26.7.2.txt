@@ -1,0 +1,17 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  Policy für k: ok
+### Einschalten von auto-save; v hat 70 übernommen, aber nicht gespeichert, und 71 im gemeinsamen Entwurf nicht übernommen
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  Entwurf default: v füllt 71 ok
+    diff startup:  acl { acl-filter t1 type ipv4 { + entry 70 { + description vonV + } } }
+    diff im Entwurf:  acl { acl-filter t1 type ipv4 { + entry 71 { + description offen + } } } system { configuration { - auto-save false + auto-save true } }
+    commit save: n' All changes have been committed. Leaving candidate mode.  | laufend {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi', 70: 'vonV', 71: 'offen'} | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi', 70: 'vonV', 71: 'offen'} | auto-save [True]
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  privater Entwurf: v füllt 71 ok
+    diff startup:  acl { acl-filter t1 type ipv4 { + entry 70 { + description vonV + } } }
+    diff im Entwurf:  system { configuration { - auto-save false + auto-save true } }
+    commit save: n' All changes have been committed. Leaving candidate mode.  | laufend {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi', 70: 'vonV'} | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi', 70: 'vonV'} | auto-save [True]
+### Dasselbe mit commit now, ohne 71
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  gespeichert vorher {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'} | n' All changes have been committed. Leaving candidate mode.  | gespeichert nachher {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi', 70: 'vonV'}

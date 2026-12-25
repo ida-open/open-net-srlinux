@@ -22,4 +22,12 @@ printf '%s\n' 'enter candidate' \
   '/ acl acl-filter t1 type ipv4 entry 10 description hidden' \
   '/ acl acl-filter t1 type ipv4 entry 20 description visible' \
   'commit now' | docker exec -u root -i "$N" sr_cli 2>&1 | grep -v '^$' | tail -1
+# Die CLI antwortet, bevor gNMI Verbindungen annimmt.
+IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$N")
+BEREIT=
+for _ in $(seq 1 60); do
+  timeout 1 bash -c "echo >/dev/tcp/$IP/57400" 2>/dev/null && BEREIT=1 && break
+  sleep 1
+done
+[ -n "$BEREIT" ] || { echo "gNMI an $N nimmt keine Verbindung an; Container läuft noch, make messung-ende entfernt ihn"; exit 1; }
 timeout 60 python s12.py "$N" "$VER"

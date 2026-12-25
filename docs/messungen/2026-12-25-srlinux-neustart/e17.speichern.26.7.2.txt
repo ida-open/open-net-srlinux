@@ -1,0 +1,20 @@
+  Grundstand ok
+  Policy ok | Bestand {10: 'action accept; description hidden', 20: 'action drop; description visible', 50: 'action accept; description eigen'}
+  Policy für k: ok
+### Zeitpunkt des Speicherns
+  auto-save false
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  K: gNMI Set ok | CLI All changes have been committed. Leaving candidate mode.  | laufend {20: 'visible', 41: 'neu-cli', 51: 'neu-gnmi'} | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  auto-save true ok
+  Set ok, sofort danach gespeichert: 'r0', erwartet r0
+  Set ok, sofort danach gespeichert: 'r1', erwartet r1
+  Set ok, sofort danach gespeichert: 'r2', erwartet r2
+  Set ok, sofort danach gespeichert: 'r3', erwartet r3
+  Set ok, sofort danach gespeichert: 'r4', erwartet r4
+### Darf k selbst speichern?
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  V ändert, ohne zu speichern: ok | Policy ok
+  tools save, ohne Recht: At line 1: Error: No authorization to execute command: 'tools / system configuration save'  | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  Grundstand: ok ok | /system: Saved current running configuration as initial (sta | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi'}
+  V ändert, ohne zu speichern: ok | Policy ok
+  tools save, WRITE auf /tools/system/configuration/save: /system: Saved current running configuration as initial (startup) configuration '/etc/opt/srlinux/config.json'  | gespeichert {20: 'visible', 40: 'alt-cli', 50: 'alt-gnmi', 70: 'vonV'}
